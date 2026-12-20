@@ -48,9 +48,11 @@ GENERATION_MODEL = os.getenv("LEASEHOUND_GENERATION_MODEL", "openai/gpt-6-luna")
 # GPT-4.x workloads says to start at reasoning effort "none", and it matters twice here:
 # it keeps calls as fast and cheap as the 4.x ones were, and it is what makes temperature=0
 # legal — at any other effort these models accept only the default temperature of 1, and the
-# verdict calls rely on temperature=0 for repeatable classifications. The pinned litellm
-# predates gpt-6-luna and rejects reasoning_effort as a named argument, so it travels in
-# extra_body. Set LEASEHOUND_REASONING_EFFORT to "low"/"medium" to trade cost for depth, or
+# verdict calls rely on temperature=0 for repeatable classifications. It is sent as a named
+# argument plus allowed_openai_params: the pinned litellm (1.95) predates gpt-6-luna and
+# rejects the named argument without that allowance, while newer litellm (1.114, which the
+# eval workflow installs) checks temperature against the named argument and ignores a
+# reasoning_effort hidden in extra_body. Set LEASEHOUND_REASONING_EFFORT to "low"/"medium" to trade cost for depth, or
 # to "" to send nothing (e.g. for a provider that has no such setting).
 REASONING_EFFORT = os.getenv("LEASEHOUND_REASONING_EFFORT", "none")
 
@@ -67,10 +69,12 @@ def completion(*args, **kwargs):
     """
     model = kwargs.get("model") or (args[0] if args else "")
     if REASONING_EFFORT and _is_reasoning_model(model):
-        body = dict(kwargs.pop("extra_body", None) or {})
-        body.setdefault("reasoning_effort", REASONING_EFFORT)
-        kwargs["extra_body"] = body
-        if body["reasoning_effort"] != "none":
+        kwargs.setdefault("reasoning_effort", REASONING_EFFORT)
+        allowed = list(kwargs.get("allowed_openai_params") or [])
+        if "reasoning_effort" not in allowed:
+            allowed.append("reasoning_effort")
+        kwargs["allowed_openai_params"] = allowed
+        if kwargs["reasoning_effort"] != "none":
             # With reasoning on, these models only accept the default temperature.
             kwargs.pop("temperature", None)
     return _litellm_completion(*args, **kwargs)
