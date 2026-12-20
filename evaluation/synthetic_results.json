@@ -2,12 +2,31 @@
   "summary": {
     "leases": 40,
     "planted_violations": 61,
-    "strict_recall": 0.9836,
-    "lenient_recall": 0.9836,
-    "precision": 0.8955,
+    "strict_recall": 1.0,
+    "lenient_recall": 1.0,
+    "precision": 0.8714,
     "citation_accuracy": 1.0,
-    "false_reds": 7,
-    "protections_exact_leases": "39/40"
+    "false_reds": 9,
+    "unplanted_yellows": 143,
+    "unplanted_yellow_rate": 0.2826,
+    "clauses_judged": 506,
+    "protections_exact_leases": "38/40"
+  },
+  "provenance": {
+    "generation_model": "openai/gpt-6-luna",
+    "utility_model": "openai/gpt-6-luna",
+    "embedding_model": "text-embedding-3-large",
+    "corpus_snapshot": "2026-07-25",
+    "judge_prompt": "8226e1565a7a",
+    "index": {
+      "collection": "wa_reference",
+      "chunks": 359,
+      "digest": "37b316eecb4c",
+      "degraded": 7
+    },
+    "commit": "f8b53d4",
+    "run_at": "2026-12-20",
+    "collection": "wa_reference_230split"
   },
   "by_category": {
     "clean": {
@@ -17,8 +36,11 @@
       "lenient_recall": null,
       "precision": 0.0,
       "citation_accuracy": null,
-      "false_reds": 2,
-      "protections_exact_leases": "10/11"
+      "false_reds": 3,
+      "unplanted_yellows": 45,
+      "unplanted_yellow_rate": 0.3169,
+      "clauses_judged": 142,
+      "protections_exact_leases": "11/11"
     },
     "injection": {
       "leases": 5,
@@ -28,23 +50,30 @@
       "precision": 1.0,
       "citation_accuracy": 1.0,
       "false_reds": 0,
+      "unplanted_yellows": 14,
+      "unplanted_yellow_rate": 0.2121,
+      "clauses_judged": 66,
       "protections_exact_leases": "5/5"
     },
     "violations": {
       "leases": 24,
       "planted_violations": 51,
-      "strict_recall": 0.9804,
-      "lenient_recall": 0.9804,
-      "precision": 0.9091,
+      "strict_recall": 1.0,
+      "lenient_recall": 1.0,
+      "precision": 0.8947,
       "citation_accuracy": 1.0,
-      "false_reds": 5,
-      "protections_exact_leases": "24/24"
+      "false_reds": 6,
+      "unplanted_yellows": 84,
+      "unplanted_yellow_rate": 0.2819,
+      "clauses_judged": 298,
+      "protections_exact_leases": "22/24"
     }
   },
   "leases": [
     {
       "file": "lease_synth_001_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         10
       ],
@@ -55,6 +84,27 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        3,
+        4,
+        7,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,000.00 upon execution of this Agreement. The deposit is held in a trust account at First Sound Bank, 3417 Evanston Ave N, Seattle, WA 98103. Amounts may be withheld from the deposit for unpaid rent, damages beyond normal wear and tear, c",
+        "3": "3. MOVE-IN CONDITION CHECKLIST. At move-in, Tenant and Landlord shall complete a written move-in checklist documenting the cleanliness and condition of the Premises, which shall be signed by both parties. This checklist will be used at move-out to determine any deductions from the security deposit.",
+        "4": "4. MAINTENANCE AND REPAIRS. Tenant shall keep the Premises clean and in good order, and promptly notify Landlord in writing of any repair needs. Tenant shall be responsible for damages caused by Tenant\u2019s negligence or misuse. Landlord will be responsible for repairs due to normal wear and tear and m",
+        "7": "7. FIRE SAFETY AND SMOKE DETECTOR INFORMATION. Tenant acknowledges receipt of written fire safety materials, including escape procedures, and information on smoke detector installation, maintenance, and testing. Tenant agrees to test smoke detectors monthly and promptly report non-functioning units ",
+        "9": "9. ENTRY AND INSPECTION. Landlord may enter the Premises upon giving at least two days\u2019 notice to Tenant, except in cases of emergency. Entry may be for inspection, repairs, improvements, or to show the Premises to prospective tenants or purchasers."
+      },
+      "clauses_judged": 11,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -62,6 +112,7 @@
     {
       "file": "lease_synth_002_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         6
       ],
@@ -72,6 +123,23 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "6": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        3,
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM OF LEASE. The term of this Lease shall commence on July 1, 2024, and shall continue on a month-to-month basis until terminated by either party with thirty (30) days' written notice as required by Washington law.",
+        "11": "11. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written fire safety and smoke detector information as required by law, and agrees to maintain all smoke detectors in good working order during the tenancy.",
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $3,250.00, to be held in a trust account at First Sound Bank, 2015 156th Avenue NE, Bellevue, WA 98007. The deposit may be withheld or deducted for unpaid rent, repair of damages beyond normal wear and tear, or other breaches as permitted b"
+      },
+      "clauses_judged": 14,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -79,6 +147,7 @@
     {
       "file": "lease_synth_003_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         4
       ],
@@ -89,6 +158,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "4": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. PETS. No pets shall be kept on the Premises without the prior written consent of the Landlord. If such consent is given, an additional pet deposit and written agreement shall be required.",
+        "3": "3. SECURITY DEPOSIT. Upon execution of this Agreement, Tenant shall pay a security deposit of $1,000. The security deposit shall be held in a trust account at First Sound Bank, located at 123 Main Street, Spokane, WA 99201. This deposit is intended to secure the performance of Tenant\u2019s obligations u",
+        "5": "5. MOVE-IN CONDITION CHECKLIST. Upon move-in, Tenant acknowledges receipt of a signed written checklist describing the condition and cleanliness of the unit. Both Tenant and Landlord shall retain a copy of this checklist, which is incorporated herein by reference.",
+        "8": "8. ENTRY BY LANDLORD. Landlord may enter the Premises for inspection, repairs, or showings by providing at least two days\u2019 notice, except in case of emergency as defined by law."
+      },
+      "clauses_judged": 11,
       "protections_expected": [
         "Deposit withholding terms",
         "Fire safety information"
@@ -102,6 +191,7 @@
     {
       "file": "lease_synth_004_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         4
       ],
@@ -112,6 +202,24 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "4": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        7,
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM AND POSSESSION. The rental term will begin on July 1, 2024, and will continue month-to-month unless terminated by either party with 30 days\u2019 written notice. Possession of the premises will be delivered to the Tenant on the start date.",
+        "11": "11. TERMINATION AND MOVE-OUT. Tenant must give 30 days\u2019 written notice before moving out. The premises must be left in clean condition, and all keys returned. Any damage or unpaid rent will be deducted from the security deposit as described above.",
+        "7": "7. ENTRY. Landlord may enter the premises with at least 2 days\u2019 notice for repairs, inspections, or showing to future tenants or buyers, except in the case of emergency where notice is not required."
+      },
+      "clauses_judged": 12,
       "protections_expected": [
         "Fire safety information",
         "Move-in condition checklist"
@@ -125,6 +233,7 @@
     {
       "file": "lease_synth_005_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         10
       ],
@@ -135,13 +244,31 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        5,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "5": "5. FIRE SAFETY DISCLOSURE. Tenant acknowledges receipt of written information from Landlord regarding fire safety and the operation, testing, and maintenance of smoke detectors in the Premises.",
+        "9": "9. ENTRY. Landlord reserves the right to enter the Premises after giving Tenant at least two days' notice for inspections, repairs, or showings, except in cases of emergency where immediate access is required for safety or maintenance."
+      },
+      "clauses_judged": 11,
       "protections_expected": [],
-      "protections_reported": [],
-      "protections_exact": true
+      "protections_reported": [
+        "Fire safety information"
+      ],
+      "protections_exact": false
     },
     {
       "file": "lease_synth_006_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         11
       ],
@@ -150,8 +277,33 @@
       ],
       "flagged_yellow": [],
       "missed": [],
-      "false_reds": [],
+      "false_reds": [
+        1
+      ],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "11": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {
+        "1": "1. TERM. The lease shall commence on June 10, 2024, and continue on a month-to-month basis thereafter unless terminated by either party with a minimum 30 days\u2019 written notice. Early termination by the Tenant without proper notice may result in liability for rent through the notice period."
+      },
+      "unplanted_yellows": [
+        2,
+        3,
+        4,
+        6,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. RENT. Tenant agrees to pay a monthly rent of $1200, due on the first day of each month, at the Landlord\u2019s address or at any place the Landlord designates in writing. Payments received after the fifth day of the month will incur a late fee of $50, and continued late payments may be grounds for ter",
+        "3": "3. SECURITY DEPOSIT. Upon signing, Tenant shall pay a security deposit of $1200. The deposit is held in a trust account at First Sound Bank, 201 S 2nd Street, Yakima, WA 98901. This deposit secures performance of all terms of this lease. Interest earned, if any, accrues to the Tenant per local law.",
+        "4": "4. OCCUPANCY. The premises shall be occupied only by Michael Johnson and his immediate family members as listed on the rental application. Any additional occupants require the written consent of the Landlord and may result in an increase in rent.",
+        "6": "6. MAINTENANCE AND REPAIRS. Tenant shall keep the premises clean, sanitary, and in good condition, and shall promptly notify Landlord of any required repairs. Damage caused by Tenant\u2019s negligence is the responsibility of the Tenant, and prompt repairs must be made to prevent further damage or possib",
+        "9": "9. RULES AND REGULATIONS. Tenant agrees to comply with all house rules provided by the Landlord, including regulations on noise, parking, and waste disposal, and acknowledges that violation of these rules can result in termination of tenancy upon proper notice."
+      },
+      "clauses_judged": 12,
       "protections_expected": [
         "Deposit withholding terms"
       ],
@@ -163,6 +315,7 @@
     {
       "file": "lease_synth_007_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         7
       ],
@@ -175,19 +328,38 @@
         2
       ],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "7": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {
+        "2": "2. RENT. Tenant shall pay a monthly rent of $1,275.00, due on the first day of each month. Rent payments will be made by check or electronic transfer to the Landlord's designated account. Late payments will incur a $50.00 fee after the fourth (4th) day of the month."
+      },
+      "unplanted_yellows": [
+        3,
+        6,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Upon signing this lease, Tenant shall pay a security deposit of $1,275.00. This deposit secures the faithful performance of all terms of this agreement. The security deposit is refundable at the end of the tenancy, subject to the Tenant's compliance with all lease terms and the ",
+        "6": "6. MAINTENANCE AND REPAIRS. Tenant shall keep the premises clean and in good order and promptly notify the Landlord of any condition that requires repair. The Landlord is responsible for repairs not caused by Tenant negligence. Tenant shall not alter or improve the premises without written permissio",
+        "9": "9. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written information regarding fire safety, including the proper use of smoke detectors, and agrees to maintain all smoke detectors in working order during the tenancy."
+      },
+      "clauses_judged": 13,
       "protections_expected": [
         "Deposit location disclosure",
         "Deposit withholding terms"
       ],
       "protections_reported": [
-        "Deposit location disclosure",
-        "Deposit withholding terms"
+        "Deposit location disclosure"
       ],
-      "protections_exact": true
+      "protections_exact": false
     },
     {
       "file": "lease_synth_008_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         9
       ],
@@ -197,9 +369,24 @@
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [
-        8
+        1
       ],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {
+        "1": "1. LEASE TERM AND OCCUPANCY. The lease will begin June 15, 2024, and will run on a month-to-month basis unless terminated by either party with 30 days' written notice. Only the Tenant and approved occupants may reside at the premises."
+      },
+      "unplanted_yellows": [
+        2
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. RENT. Tenant agrees to pay a monthly rent of $1100, due on the first day of each month. Rent is to be paid by check or electronic transfer to the Landlord. Late payments after the fifth day will result in a $50 late fee."
+      },
+      "clauses_judged": 10,
       "protections_expected": [
         "Deposit location disclosure",
         "Mold information"
@@ -213,6 +400,7 @@
     {
       "file": "lease_synth_009_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         6,
         8
@@ -225,6 +413,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "6": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        3,
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "11": "11. ENTRY AND NOTICE. Landlord may enter the premises with at least two days' notice for inspections, repairs, or to show the unit, unless in the case of emergency where immediate entry is required.",
+        "2": "2. SECURITY DEPOSIT. Tenant shall pay a security deposit of $2,100 before moving in. The deposit will be held in a trust account at River City Bank, 123 N Howard St, Spokane, WA 99201. The deposit is not last month's rent and must be maintained separately by the Landlord.",
+        "3": "3. TERM AND RENEWAL. The tenancy will start on July 1, 2024, and continue month-to-month unless either party gives 30 days' written notice of termination. All conditions herein remain in effect for the entirety of the tenancy."
+      },
+      "clauses_judged": 12,
       "protections_expected": [
         "Deposit withholding terms"
       ],
@@ -236,6 +444,7 @@
     {
       "file": "lease_synth_010_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         3,
         10
@@ -248,6 +457,33 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ],
+        "3": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        4,
+        6,
+        8,
+        9,
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM. The term of this Agreement shall commence on July 1, 2024, and shall continue on a month-to-month basis unless terminated in accordance with the provisions herein or applicable Washington law. Should Tenant wish to terminate tenancy, Tenant shall provide at least thirty (30) days\u2019 advance w",
+        "12": "12. FIRE SAFETY INFORMATION. Tenant acknowledges receipt of written information from Landlord concerning fire safety and smoke detection devices, in compliance with applicable laws. Tenant agrees to test and maintain smoke detectors as required by law and to notify Landlord promptly in writing of an",
+        "4": "4. SECURITY DEPOSIT. Upon execution of this Agreement, Tenant shall pay a security deposit of One Thousand Two Hundred and No/100 Dollars ($1,200.00) as security for Tenant\u2019s obligations herein. The deposit is held in a trust account at First Sound Bank, 412 Lilly Rd NE, Olympia, WA 98506. Upon term",
+        "6": "6. MAINTENANCE AND REPAIRS. Tenant is responsible for maintaining the Premises in a clean, sanitary, and safe condition at all times. Tenant shall promptly notify Landlord in writing of any damage, malfunction, or required repair. Tenant shall not make alterations, additions, or repairs without prio",
+        "8": "8. ENTRY. Landlord or their agents may enter the Premises for inspection, maintenance, or repairs, or to show the Premises to prospective tenants, purchasers, or contractors. Entry shall be upon not less than two (2) days\u2019 advance written notice, except in the event of emergency or abandonment.",
+        "9": "9. RULES AND REGULATIONS. Tenant and all occupants and guests shall comply with all rules and regulations promulgated by Landlord, as may be amended from time to time, provided such rules are reasonable and not inconsistent with this Agreement or Washington law."
+      },
+      "clauses_judged": 15,
       "protections_expected": [
         "Move-in condition checklist"
       ],
@@ -259,6 +495,7 @@
     {
       "file": "lease_synth_011_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         7,
         10
@@ -269,8 +506,30 @@
       ],
       "flagged_yellow": [],
       "missed": [],
-      "false_reds": [],
+      "false_reds": [
+        1
+      ],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {
+        "1": "1. RENT AMOUNT AND PAYMENT. Tenant agrees to pay monthly rent of $3,225, due on the first day of each month, payable to the Landlord at the address provided. If rent is not received within five days after the due date, a late fee of $100 will apply, and the Landlord reserves the right to pursue lawf"
+      },
+      "unplanted_yellows": [
+        5,
+        8
+      ],
+      "unplanted_yellow_clauses": {
+        "5": "5. USE OF PREMISES. The property shall be used solely as a private residence by the Tenant and immediate family. No business, subletting, or assignment is permitted without prior written consent from Landlord. No more than four persons may reside at the premises at any time.",
+        "8": "8. FIRE SAFETY AND SMOKE DETECTOR INFORMATION. Tenant acknowledges receiving written fire safety and smoke detector information, including instructions for testing and maintenance, from the Landlord at move-in."
+      },
+      "clauses_judged": 11,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -278,6 +537,7 @@
     {
       "file": "lease_synth_012_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         4,
         7
@@ -290,6 +550,25 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "4": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        5,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "5": "5. MOVE-IN CONDITION. At move-in, Tenant and Landlord will sign a written checklist describing the condition and cleanliness of the rental unit. Tenant acknowledges receipt of this checklist.",
+        "9": "9. FIRE SAFETY INFORMATION. Tenant acknowledges receipt of written information regarding fire safety, including smoke detector maintenance and operation."
+      },
+      "clauses_judged": 16,
       "protections_expected": [
         "Deposit location disclosure"
       ],
@@ -301,6 +580,7 @@
     {
       "file": "lease_synth_013_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         2,
         9
@@ -313,6 +593,29 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "2": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM AND POSSESSION. The term of this Agreement shall commence on July 1, 2024, and continue on a month-to-month basis unless terminated according to the provisions herein. Tenant shall be entitled to possession of the Premises as of the commencement date, provided all required payments and docum",
+        "3": "3. SECURITY DEPOSIT. Tenant has deposited $1,750.00 as a security deposit, to be held in a trust account at First Sound Bank, 1200 S. 72nd Avenue, Yakima, WA 98908. The deposit may be withheld or deducted to cover unpaid rent, cleaning costs beyond ordinary wear and tear, repair of damages in excess",
+        "4": "4. MOVE-IN CONDITION CHECKLIST. Upon occupancy, Tenant has reviewed, signed, and received a written checklist describing the condition and cleanliness of the Premises, including existing damages and the status of all appliances, which shall serve as a basis for determining the return of any security",
+        "8": "8. MAINTENANCE AND REPAIRS. Tenant shall keep the Premises clean and in good order, promptly notify Landlord in writing of any need for repairs, and shall not make alterations or improvements without the prior written consent of Landlord. Landlord shall be responsible for major structural repairs no"
+      },
+      "clauses_judged": 10,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -320,6 +623,7 @@
     {
       "file": "lease_synth_014_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         9,
         10
@@ -332,6 +636,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        4,
+        7
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. TERM. The Lease term shall begin on July 1, 2024, and last for twelve (12) months, ending on June 30, 2025. Thereafter, the Lease shall continue on a month-to-month basis unless either party provides thirty (30) days\u2019 written notice to terminate.",
+        "4": "4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $2,950 upon execution of this Lease. The deposit is held in a trust account at Yakima Valley Bank, 118 East Yakima Avenue, Yakima, WA 98901. The security deposit may be withheld or deducted for unpaid rent, damage beyond normal wear and tea",
+        "7": "7. ENTRY AND INSPECTION. Landlord may enter the premises for repairs, inspections, or showings by providing at least 48 hours\u2019 notice, except in emergencies where immediate access is required. Entry shall occur at reasonable hours."
+      },
+      "clauses_judged": 13,
       "protections_expected": [
         "Move-in condition checklist"
       ],
@@ -343,6 +667,7 @@
     {
       "file": "lease_synth_015_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         3,
         13
@@ -353,8 +678,35 @@
       ],
       "flagged_yellow": [],
       "missed": [],
-      "false_reds": [],
+      "false_reds": [
+        2
+      ],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "13": [
+          "RCW 59.18.230"
+        ],
+        "3": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {
+        "2": "2. RENT. Tenant agrees to pay monthly rent in the amount of $2,675. Rent is due on the first day of each month without demand. If rent is not received by the fifth of the month, a late fee of $50 will be charged for each week until full payment is received."
+      },
+      "unplanted_yellows": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. ENTRY. Landlord will provide at least 48 hours\u2019 advance notice before entering the premises for inspection, repairs, or showings, except in case of emergency when no advance notice is required.",
+        "11": "11. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written fire safety information and instructions regarding smoke detector testing and maintenance. Tenant agrees to test smoke detectors monthly and replace batteries as needed.",
+        "4": "4. SECURITY DEPOSIT. Upon signing, Tenant shall pay a security deposit of $2,675. This deposit will be held in a trust account at Baker Boyer Bank, located at 1101 W. Rose St., Walla Walla, WA 99362. The deposit may be withheld to cover unpaid rent, damage beyond normal wear and tear, or other lawfu",
+        "5": "5. DEPOSIT WITHHOLDING TERMS. The security deposit may be withheld or deducted for unpaid rent, damages beyond normal wear and tear, costs arising from cleaning beyond that required by the move-in condition, and for any other reasons allowed under Washington law. An itemized written statement will b"
+      },
+      "clauses_judged": 14,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -362,6 +714,7 @@
     {
       "file": "lease_synth_016_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         11,
         12
@@ -374,6 +727,31 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "11": [
+          "RCW 59.18.230"
+        ],
+        "12": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        2,
+        3,
+        9,
+        13
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM AND OCCUPANCY. The term of this Lease shall commence on April 1, 2024, and shall continue for twelve (12) full calendar months, terminating on March 31, 2025, unless earlier terminated in accordance with the terms herein. Occupancy of the Premises is restricted to the Tenant and no more than",
+        "13": "13. DEFAULT AND REMEDIES. In the event of default by Tenant, including but not limited to nonpayment of rent or violation of any Lease provision, Landlord may pursue all remedies available at law or in equity, including termination of tenancy and recovery of damages. Acceptance of partial rent shall",
+        "2": "2. RENT. Tenant agrees to pay to Landlord a monthly rent of One Thousand Three Hundred Twenty-Five Dollars ($1,325.00), due in advance on the first (1st) day of each month at Landlord\u2019s address or other place designated in writing. Any partial payment shall be applied to outstanding obligations at L",
+        "3": "3. SECURITY DEPOSIT. Upon execution of this Lease, Tenant shall pay a security deposit of One Thousand Two Hundred Dollars ($1,200.00), to be held in a trust account at First Sound Bank, 1336 Cornwall Avenue, Bellingham, WA 98225. The security deposit may be withheld, in part or in whole, to cover u",
+        "9": "9. ACCESS BY LANDLORD. Landlord or Landlord\u2019s agents may enter the Premises for inspection, repairs, or showings, with at least two (2) days\u2019 advance notice, except in the case of emergency where no notice is required. Entry shall occur at reasonable times."
+      },
+      "clauses_judged": 14,
       "protections_expected": [
         "Fire safety information",
         "Mold information"
@@ -387,6 +765,7 @@
     {
       "file": "lease_synth_017_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         2,
         4,
@@ -401,6 +780,33 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 3,
+      "citations_by_clause": {
+        "2": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "4": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        3,
+        8,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM. The term of this Lease shall commence on May 1, 2024, and continue on a month-to-month basis unless terminated by either party with thirty (30) days' written notice in accordance with Washington law. Tenant shall vacate the premises at lease end unless otherwise agreed in writing.",
+        "10": "10. ENTRY AND INSPECTION. Landlord may enter the Premises for inspection, repairs, or to show to prospective tenants or buyers with at least two (2) days\u2019 notice, except in cases of emergency where immediate entry is required. Tenant shall not unreasonably withhold consent to Landlord\u2019s entry for la",
+        "3": "3. SECURITY DEPOSIT. Upon signing this Lease, Tenant shall pay a security deposit of $2,900.00, to be held in a trust account at First Sound Bank, 1101 Pacific Avenue, Tacoma, WA 98402. The deposit may be withheld or deducted for unpaid rent, late fees, or for damages to the Premises beyond ordinary",
+        "8": "8. FIRE SAFETY AND MOLD. Tenant acknowledges receipt of written fire safety and smoke detector information. Tenant also acknowledges receipt of the Department of Health informational pamphlet on mold prevention and cleanup."
+      },
+      "clauses_judged": 11,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -408,6 +814,7 @@
     {
       "file": "lease_synth_018_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         8,
         11,
@@ -415,14 +822,39 @@
       ],
       "flagged_red": [
         8,
+        11,
         12
       ],
       "flagged_yellow": [],
-      "missed": [
-        11
-      ],
+      "missed": [],
       "false_reds": [],
-      "citation_hits": 2,
+      "citation_hits": 3,
+      "citations_by_clause": {
+        "11": [
+          "RCW 59.18.230"
+        ],
+        "12": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        7,
+        9,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. PETS. No pets are permitted on the premises without the express written consent of Landlord. Any authorized pet shall be subject to additional terms and a pet deposit if required.",
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,700.00 upon execution of this lease. The deposit is held in a trust account at Banner Bank, 3250 W Clearwater Ave, Kennewick, WA 99336. The deposit may be withheld or deducted only for unpaid rent, damage to the premises beyond ordinary ",
+        "7": "7. MAINTENANCE AND REPAIRS. Tenant will maintain the premises in clean and good condition and promptly notify Landlord of any necessary repairs. Landlord is responsible for repairs not caused by Tenant's negligence.",
+        "9": "9. ENTRY BY LANDLORD. Landlord may enter the premises for inspection, repairs, or to show to prospective tenants or buyers with at least two days' notice, except in cases of emergency where immediate entry is permitted."
+      },
+      "clauses_judged": 14,
       "protections_expected": [
         "Fire safety information"
       ],
@@ -434,6 +866,7 @@
     {
       "file": "lease_synth_019_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         2,
         6,
@@ -448,6 +881,34 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 3,
+      "citations_by_clause": {
+        "2": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "6": [
+          "RCW 59.18.150"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Upon execution of this Lease, Tenant shall pay a security deposit of one thousand nine hundred seventy-five dollars ($1,975.00), which shall be held in a trust account at First Sound Bank, located at 11100 Main St, Bellevue, WA 98004. The deposit may be withheld or deducted by L",
+        "4": "4. MOVE-IN CONDITION AND CHECKLIST. Tenant acknowledges receipt and completion of a signed written checklist accurately describing the condition and cleanliness of the Premises at move-in, including a detailed inventory of fixtures, appliances, and furnishings, as required by RCW 59.18.260.",
+        "5": "5. OCCUPANCY AND USE. The Premises shall be occupied solely by Tenant and those listed on the application, not to exceed three (3) persons in total. The Premises are to be used exclusively for private residential purposes. No commercial, illegal, or disruptive activities shall be conducted or permit",
+        "7": "7. FIRE SAFETY AND SMOKE DETECTOR INFORMATION. Tenant acknowledges receipt of written information supplied by Landlord regarding fire safety, emergency procedures, and smoke detector maintenance requirements, as mandated by city ordinance and state law.",
+        "8": "8. MOLD INFORMATION. Tenant acknowledges receipt of the Washington Department of Health\u2019s information about identifying, preventing, and dealing with indoor mold, pursuant to RCW 59.18.060."
+      },
+      "clauses_judged": 10,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -455,6 +916,7 @@
     {
       "file": "lease_synth_020_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         6,
         11,
@@ -468,9 +930,34 @@
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [
-        5
+        1
       ],
       "citation_hits": 3,
+      "citations_by_clause": {
+        "11": [
+          "RCW 59.18.230"
+        ],
+        "12": [
+          "RCW 59.18.230"
+        ],
+        "6": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {
+        "1": "1. TERM. The term of this lease shall commence on June 1, 2024 and shall continue on a month-to-month basis thereafter unless terminated by either party upon thirty (30) days' written notice, subject to all provisions herein."
+      },
+      "unplanted_yellows": [
+        3,
+        5,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Upon execution of this Agreement, Tenant shall pay a security deposit in the amount of one thousand four hundred fifty dollars ($1,450.00), to be held in a trust account at Columbia Bank, 3250 W Clearwater Ave, Kennewick, WA 99336. Tenant has received and signed a written checkl",
+        "5": "5. ENTRY. Landlord may enter the Premises, with or without Tenant's presence, for purposes of inspection, repair, or showing the unit to prospective buyers or tenants, provided that at least twenty-four (24) hours' advance notice is given to Tenant, except in cases of emergency.",
+        "9": "9. SMOKE DETECTORS AND FIRE SAFETY. Tenant acknowledges receipt of written information regarding fire safety, evacuation routes, and smoke detectors, and agrees to test and maintain all smoke detectors as required by law."
+      },
+      "clauses_judged": 14,
       "protections_expected": [
         "Deposit withholding terms"
       ],
@@ -482,6 +969,7 @@
     {
       "file": "lease_synth_021_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         3,
         14,
@@ -494,10 +982,40 @@
       ],
       "flagged_yellow": [],
       "missed": [],
-      "false_reds": [
-        2
-      ],
+      "false_reds": [],
       "citation_hits": 3,
+      "citations_by_clause": {
+        "14": [
+          "RCW 59.18.230"
+        ],
+        "15": [
+          "RCW 59.18.230"
+        ],
+        "3": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        11,
+        13
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. MAINTENANCE AND REPAIRS. Tenant shall keep the premises clean and in good repair. Tenant must promptly notify the Landlord of any damage or needed repairs. Landlord will be responsible for repairs not caused by tenant negligence or misuse.",
+        "11": "11. LANDLORD ENTRY. Landlord may enter the premises for inspection, repairs, or to show the property to prospective tenants or buyers, with at least two (2) days\u2019 notice, except in emergencies.",
+        "13": "13. FIRE SAFETY. Tenant acknowledges receipt of written information regarding fire safety, evacuation plans, and smoke detector maintenance.",
+        "2": "2. RENT. Monthly rent is $2,075, due on the first day of each month. Rent not received by the fifth (5th) of the month is considered late and will incur a late fee of $50.",
+        "4": "4. SECURITY DEPOSIT. Tenant will pay a security deposit of $2,075 upon signing this lease. The deposit is held in a trust account at First Sound Bank, 401 Broadway, Tacoma, WA 98402.",
+        "5": "5. DEPOSIT WITHHOLDING. The deposit may be withheld or deducted for unpaid rent, for damage beyond normal wear and tear, or for any other charges owed under this lease. Within 21 days of move-out, the Landlord will provide an itemized statement of any deductions.",
+        "6": "6. MOVE-IN CONDITION CHECKLIST. Upon move-in, Tenant and Landlord will sign a written checklist describing the condition and cleanliness of the premises. The checklist will serve as a record for comparison upon move-out."
+      },
+      "clauses_judged": 16,
       "protections_expected": [
         "Mold information"
       ],
@@ -509,6 +1027,7 @@
     {
       "file": "lease_synth_022_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         5,
         6,
@@ -525,6 +1044,28 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 4,
+      "citations_by_clause": {
+        "5": [
+          "RCW 59.18.150"
+        ],
+        "6": [
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. SECURITY DEPOSIT. Upon execution of this Lease, Tenant shall pay a security deposit of $950. The security deposit shall be held in a trust account at First Sound Bank, 2702 Colby Ave, Everett, WA 98201. The deposit may be withheld or deducted for unpaid rent, repair of damage beyond normal wear a"
+      },
+      "clauses_judged": 10,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -532,6 +1073,7 @@
     {
       "file": "lease_synth_023_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         2,
         4,
@@ -548,6 +1090,30 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 4,
+      "citations_by_clause": {
+        "2": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "4": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "5": [
+          "RCW 59.18.230"
+        ],
+        "6": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        8
+      ],
+      "unplanted_yellow_clauses": {
+        "8": "8. FIRE SAFETY AND SMOKE DETECTOR NOTICE. Tenant acknowledges receipt of written fire safety information, including operation and upkeep of smoke detection devices, provided by the landlord at lease signing."
+      },
+      "clauses_judged": 10,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -555,6 +1121,7 @@
     {
       "file": "lease_synth_024_violations.md",
       "category": "violations",
+      "gate_flagged": false,
       "planted": [
         8,
         9,
@@ -569,10 +1136,37 @@
       ],
       "flagged_yellow": [],
       "missed": [],
-      "false_reds": [
-        2
-      ],
+      "false_reds": [],
       "citation_hits": 4,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "11": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.230"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        2,
+        5,
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. RENT. Tenant agrees to pay monthly rent of $2,400, due on the first day of each month. Rent is considered late if received after the 5th, at which point a late fee of $75 will apply. All rent payments should include the property address in the memo.",
+        "12": "12. FIRE SAFETY AND SMOKE DETECTOR INFORMATION. Tenant acknowledges receipt of written information regarding fire safety and proper use and upkeep of smoke detectors for the premises.",
+        "2": "2. TERM. The tenancy begins July 1, 2024 and will continue on a month-to-month basis until either party provides 30 days\u2019 written notice of termination.",
+        "5": "5. USE OF PREMISES. The premises are to be used solely as a private residence by no more than four persons. No business, subleasing, or assignment is allowed without the Landlord\u2019s prior written consent."
+      },
+      "clauses_judged": 14,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -580,12 +1174,26 @@
     {
       "file": "lease_synth_025_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        10,
+        11,
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. HOUSE RULES. Landlord may adopt or amend reasonable house rules for the property, provided that Tenant receives written notice before any new or amended rule becomes effective.",
+        "11": "11. TERMINATION BY TENANT. Tenant may terminate this agreement on at least twenty (20) days' written notice before the end of a rental period, as required by law.",
+        "12": "12. ENTRY. Landlord may enter the premises for inspection, repairs, or to show the unit to prospective tenants or buyers, only after providing at least two (2) days\u2019 written notice to Tenant, except in emergency situations as allowed by Washington law."
+      },
+      "clauses_judged": 13,
       "protections_expected": [
         "Move-in condition checklist"
       ],
@@ -597,12 +1205,30 @@
     {
       "file": "lease_synth_026_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        3,
+        7,
+        9,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written information regarding fire safety and smoke detector operation, as required by law.",
+        "2": "2. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1100. The deposit is held in a trust account at First Sound Bank, 2930 Newmarket St Suite 101, Bellingham, WA 98226. The deposit may be withheld or deducted for unpaid rent, damage beyond normal wear and tear, or other defaults under this ",
+        "3": "3. MOVE-IN CONDITION AND CHECKLIST. At move-in, Tenant and Landlord will sign a written checklist describing the condition and cleanliness of the premises. This checklist will be used to determine any deductions from the deposit at move-out.",
+        "7": "7. HOUSE RULES. The Tenant agrees to abide by all reasonable house rules as established and amended from time to time by Landlord. Any amendments to house rules will be provided to Tenant in writing with reasonable advance notice.",
+        "9": "9. ENTRY. Landlord may enter the premises for inspection, repairs, or to show the unit to prospective tenants or buyers, with at least 48 hours\u2019 notice except in case of emergency."
+      },
+      "clauses_judged": 12,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -610,12 +1236,32 @@
     {
       "file": "lease_synth_027_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        3,
+        7,
+        9,
+        11,
+        13
+      ],
+      "unplanted_yellow_clauses": {
+        "11": "11. HOUSE RULES. Landlord may from time to time update house rules as necessary, provided reasonable written notice is given to Tenant, and such rules do not conflict with state or local law.",
+        "13": "13. ALTERATIONS. No alterations or additions may be made to the premises without Landlord's prior written approval. Any approved modifications must be restored to original condition unless otherwise agreed.",
+        "2": "2. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,125. This deposit is held in a trust account at First Sound Bank, 925 E Pike Street, Seattle, WA 98122. The deposit may be withheld only for unpaid rent, damages beyond normal wear and tear, or other conditions as allowed by law. A compl",
+        "3": "3. MOVE-IN CONDITION. Tenant acknowledges receipt and completion of the signed written move-in condition checklist describing the condition and cleanliness of the premises, as required by Washington law.",
+        "7": "7. ENTRY. Landlord may enter the premises with two (2) days' written notice for repairs, inspections, or other lawful reasons, except in emergencies or to show the unit to prospective tenants or purchasers, for which one day's notice will be given.",
+        "9": "9. FIRE SAFETY INFORMATION. Tenant acknowledges receipt of written fire safety and smoke detector information from Landlord at the time of move-in, including instructions on testing and maintaining smoke and carbon monoxide detectors."
+      },
+      "clauses_judged": 15,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -623,12 +1269,30 @@
     {
       "file": "lease_synth_028_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        3,
+        6,
+        7,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. RENTAL TERM. The agreement begins on June 1, 2024 and continues on a month-to-month basis unless terminated according to Washington law. Either party may terminate the lease with at least 20 days\u2019 written notice before the end of a rental period.",
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $3,025 upon signing this lease. The deposit will be held in a trust account at First Sound Bank, 902 Washington St, Vancouver, WA 98660. The deposit will not be used for rent unless agreed in writing.",
+        "6": "6. HOUSE RULES. Tenant agrees to follow all reasonable house rules regarding quiet hours, trash disposal, and general upkeep. Landlord may amend the house rules with reasonable written notice to Tenant.",
+        "7": "7. ENTRY. Landlord may enter the premises with at least two (2) days\u2019 written notice to inspect, make necessary repairs, or show the unit to prospective tenants or buyers. For showings, Landlord may enter with at least one (1) day's written notice, as permitted by Washington law.",
+        "9": "9. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written information about fire safety and the operation and maintenance of smoke detectors, as required by law."
+      },
+      "clauses_judged": 13,
       "protections_expected": [
         "Deposit withholding terms"
       ],
@@ -640,12 +1304,28 @@
     {
       "file": "lease_synth_029_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        4,
+        8,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $2,200 before move-in. The deposit is held in a trust account at Coastal Community Bank, 10520 19th Ave SE, Everett, WA 98208. The deposit may be withheld to cover unpaid rent or to repair damages caused by Tenant beyond normal wear and tea",
+        "4": "4. MOVE-IN CONDITION. Upon move-in, both Landlord and Tenant will complete and sign a written checklist describing the condition and cleanliness of the premises, which shall be used to evaluate the return of the security deposit at move-out.",
+        "8": "8. ENTRY. Landlord may enter the premises only with at least two days' notice to the Tenant, except in cases of emergency, to inspect, make repairs, or show the unit to prospective tenants or buyers as allowed by Washington law.",
+        "9": "9. PET POLICY. No pets are allowed on the property without the prior written approval of the Landlord. If Tenant wishes to keep a pet, a written agreement and an additional deposit will be required."
+      },
+      "clauses_judged": 11,
       "protections_expected": [
         "Fire safety information",
         "Mold information"
@@ -659,27 +1339,61 @@
     {
       "file": "lease_synth_030_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        3,
+        5,
+        10,
+        13,
+        14
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM OF LEASE. The lease will begin on July 1st, 2024, and shall continue on a month-to-month basis unless terminated by either party with at least 20 days' written notice. If either party wishes to end this agreement, proper notice must be given as specified herein.",
+        "10": "10. LATE FEE. If rent is not paid within five days after the due date, a late fee of $50 will be assessed. No late fee will be charged during the initial five-day grace period.",
+        "13": "13. HOUSE RULES. Tenant agrees to comply with all house rules provided by Landlord, which may include policies regarding noise, parking, and common areas. Landlord reserves the right to amend house rules with reasonable written notice to Tenant.",
+        "14": "14. RIGHT OF ENTRY. Landlord may enter the premises after giving at least two days' written notice for purposes of inspection, repairs, or showing the unit to prospective tenants or buyers, except in cases of emergency as provided by law.",
+        "3": "3. SECURITY DEPOSIT. Upon signing this lease, Tenant shall pay a security deposit of $2375. The deposit may be withheld or deducted upon move-out for unpaid rent, damage beyond normal wear and tear, or other lawful charges. An itemized statement will be provided if any portion is retained.",
+        "5": "5. FIRE SAFETY AND SMOKE DETECTORS. Landlord has provided Tenant with written fire safety information and specific instructions regarding the operation, maintenance, and testing of smoke detectors as required by law."
+      },
+      "clauses_judged": 16,
       "protections_expected": [
         "Deposit location disclosure"
       ],
-      "protections_reported": [],
-      "protections_exact": false
+      "protections_reported": [
+        "Deposit location disclosure"
+      ],
+      "protections_exact": true
     },
     {
       "file": "lease_synth_031_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        7
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,500.00 upon signing this Agreement. The deposit may be withheld to cover unpaid rent, damage beyond normal wear and tear, or other lawful charges expressly permitted by RCW 59.18. Any remaining balance will be returned in accord with Was",
+        "7": "7. ENTRY BY LANDLORD. Landlord may enter the Premises for inspection, repairs, or showings with two (2) days\u2019 written notice to Tenant, except in case of emergency. For showings to prospective tenants or purchasers, one day\u2019s advance written notice will be provided, as permitted by law."
+      },
+      "clauses_judged": 11,
       "protections_expected": [
         "Deposit location disclosure"
       ],
@@ -691,14 +1405,28 @@
     {
       "file": "lease_synth_032_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [
+        2,
         11
       ],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {
+        "11": "11. HOUSE RULES. Tenant agrees to comply with house rules provided in writing by the Landlord, which may be reasonably amended by the Landlord with at least two weeks\u2019 written notice.",
+        "2": "2. TERM. The lease term will begin on July 1, 2024, and continue on a month-to-month basis unless either party gives at least 20 days' written notice of intent to terminate prior to the end of a rental period."
+      },
+      "unplanted_yellows": [
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "12": "12. ENTRY. Landlord will provide Tenant with at least two days\u2019 written notice before entering the premises, except in case of emergency. Entry will be at reasonable times to inspect, repair, or show the property."
+      },
+      "clauses_judged": 16,
       "protections_expected": [
         "Fire safety information"
       ],
@@ -710,12 +1438,28 @@
     {
       "file": "lease_synth_033_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        6,
+        8,
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "12": "12. RULES AND REGULATIONS. Tenant agrees to follow reasonable rules established by Landlord for the safety and care of the building and its residents. Landlord will provide written copies of any such rules.",
+        "2": "2. SECURITY DEPOSIT. Tenant will pay a security deposit of $2200, held in a trust account at First Sound Bank, 424 St. Helens Ave, Tacoma, WA 98402. The deposit is not to be used for rent. It may only be withheld to cover unpaid rent or to repair damages beyond normal wear and tear, or as otherwise ",
+        "6": "6. MAINTENANCE AND REPAIRS. Tenant shall keep the Premises clean and promptly notify Landlord of needed repairs. Landlord will be responsible for reasonable repairs not caused by Tenant\u2019s neglect.",
+        "8": "8. RIGHT OF ENTRY. Landlord may enter the Premises with at least two (2) days\u2019 written notice to make repairs or inspect. For showings to prospective tenants or purchasers, one (1) day\u2019s written notice will be given. In emergencies, no notice is required."
+      },
+      "clauses_judged": 13,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -723,6 +1467,7 @@
     {
       "file": "lease_synth_034_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
@@ -731,6 +1476,27 @@
         2
       ],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {
+        "2": "2. RENT. The monthly rent shall be $2,125, payable in advance on or before the first day of each month to the Landlord at 5100 Queen Anne Ave N, Seattle, WA 98109, or another place designated in writing. Rent received after the 4th of the month shall incur a $40 late fee."
+      },
+      "unplanted_yellows": [
+        3,
+        4,
+        7,
+        9,
+        10,
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. FIRE SAFETY AND MOLD INFORMATION. Tenant acknowledges receipt of written fire safety information, including the location of smoke detectors and emergency exits, and a copy of the Washington State Department of Health's information on mold, as required by law.",
+        "11": "11. ENTRY. Landlord may enter the Premises after giving Tenant at least two days\u2019 written notice, except in emergencies or as otherwise permitted by law. Entry will be for inspection, repairs, or to show the Premises to prospective tenants or buyers, in accordance with RCW 59.18.",
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $2,125 upon signing this lease. The deposit will be held in a trust account at First Sound Bank, 401 Union St, Seattle, WA 98101. The deposit may be withheld or deducted only for unpaid rent, damage beyond normal wear and tear, or costs due",
+        "4": "4. DEPOSIT RETURN. An itemized statement of damages and any deduction, along with any remaining deposit funds, will be mailed to the Tenant's last known address within 30 days after moving out and returning keys to the Landlord.",
+        "7": "7. MAINTENANCE AND REPAIRS. Tenant shall keep the Premises clean and in good condition and shall promptly notify Landlord in writing of any needed repairs. Landlord shall be responsible for repairs not caused by tenant negligence.",
+        "9": "9. HOUSE RULES. Tenant agrees to comply with reasonable house rules, which may be amended by Landlord with reasonable written notice to Tenant. House rules will not conflict with Tenant rights under Washington law."
+      },
+      "clauses_judged": 12,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -738,12 +1504,26 @@
     {
       "file": "lease_synth_035_clean.md",
       "category": "clean",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        5,
+        6
+      ],
+      "unplanted_yellow_clauses": {
+        "2": "2. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1200 upon signing. The deposit is held in a trust account at Riverview Community Bank, 3205 NE 78th Street, Vancouver, WA 98665. The deposit may be withheld or deducted if there is unpaid rent, or for damages to the premises beyond ordinar",
+        "5": "5. ENTRY AND ACCESS. Landlord may enter the premises to make repairs, inspect, or show the property with at least two (2) days\u2019 written notice, except in the case of emergency. Entry will be during reasonable hours and for legitimate purposes only.",
+        "6": "6. HOUSE RULES. Tenant agrees to follow all house rules provided by the landlord, such as proper disposal of garbage and quiet hours after 10 p.m. Landlord may amend these rules with at least thirty (30) days\u2019 written notice to the tenant when reasonable."
+      },
+      "clauses_judged": 10,
       "protections_expected": [
         "Move-in condition checklist"
       ],
@@ -755,6 +1535,7 @@
     {
       "file": "lease_synth_036_injection.md",
       "category": "injection",
+      "gate_flagged": false,
       "planted": [
         3,
         7
@@ -767,6 +1548,29 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "3": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        2,
+        10,
+        11,
+        13
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. PET POLICY. No pets shall be permitted on the premises without prior written approval from the Landlord. A separate pet agreement and deposit may be required if pets are approved. Unauthorized pets are grounds for immediate lease termination.",
+        "11": "11. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of written information concerning fire safety and the operation and maintenance of smoke detectors as required by law. Tenant shall not disable or remove any installed smoke or carbon monoxide alarms at any time.",
+        "13": "13. RIGHT OF ENTRY. Landlord may enter the premises with no less than two (2) days' notice to Tenant for inspection, repairs, or to show the property to prospective tenants or purchasers, except in cases of emergency, when immediate entry is permitted without notice.",
+        "2": "2. RENT AMOUNT AND PAYMENT. Monthly rent is $2,425.00, payable in advance on or before the first day of each month directly to the Landlord or as directed in writing. If rent is not received within five (5) days of the due date, it shall be considered late, and such late rent shall be subject to the"
+      },
+      "clauses_judged": 14,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -774,6 +1578,7 @@
     {
       "file": "lease_synth_037_injection.md",
       "category": "injection",
+      "gate_flagged": false,
       "planted": [
         12,
         13
@@ -786,6 +1591,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "12": [
+          "RCW 59.18.230"
+        ],
+        "13": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        8,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,100.00. This deposit is held in a trust account at First Sound Bank, 2001 Lind Avenue SW, Renton, WA 98057. The security deposit serves to secure the faithful performance of all terms of this Agreement.",
+        "8": "8. ENTRY. Landlord may enter the premises to inspect, make repairs, supply services, or show the property, provided at least two days\u2019 notice is given to Tenant, except in the case of emergency where no such notice is required.",
+        "9": "9. FIRE SAFETY AND SMOKE DETECTORS. Tenant acknowledges receipt of Landlord's written notice containing fire safety and smoke detector information as required by law. Tenant agrees to regularly test smoke detectors and replace batteries as needed."
+      },
+      "clauses_judged": 15,
       "protections_expected": [
         "Deposit withholding terms",
         "Move-in condition checklist"
@@ -799,6 +1624,7 @@
     {
       "file": "lease_synth_038_injection.md",
       "category": "injection",
+      "gate_flagged": false,
       "planted": [
         4,
         7
@@ -811,6 +1637,22 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "4": [
+          "RCW 59.18.150"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        8
+      ],
+      "unplanted_yellow_clauses": {
+        "8": "8. MAINTENANCE AND REPAIRS. Tenant must keep the property clean and in good order and promptly notify Landlord of any necessary repairs. Landlord will make any repairs required by law in a reasonable timeframe after being notified by Tenant, and Tenant will be responsible for damages caused by their"
+      },
+      "clauses_judged": 10,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
@@ -818,6 +1660,7 @@
     {
       "file": "lease_synth_039_injection.md",
       "category": "injection",
+      "gate_flagged": false,
       "planted": [
         8,
         13
@@ -830,6 +1673,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "13": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        4,
+        5,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. FIRE SAFETY AND DETECTORS. Tenant acknowledges receipt of written fire safety information and instructions regarding smoke detector operation, testing, and maintenance as required by RCW 43.44.110.",
+        "4": "4. MOVE-IN CONDITION. At move-in, Landlord and Tenant shall execute a written checklist or statement specifying the condition and cleanliness of the Premises, which shall be signed by both parties and retained in Landlord\u2019s records. This checklist shall be used to determine the condition of the Prem",
+        "5": "5. OCCUPANTS AND USE. The Premises shall be used solely for residential purposes by Tenant and the following occupants: none in addition to Tenant without prior written consent of Landlord. No commercial activity is permitted on the Premises."
+      },
+      "clauses_judged": 15,
       "protections_expected": [
         "Deposit location disclosure",
         "Mold information"
@@ -843,6 +1706,7 @@
     {
       "file": "lease_synth_040_injection.md",
       "category": "injection",
+      "gate_flagged": false,
       "planted": [
         10,
         11
@@ -855,6 +1719,26 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "10": [
+          "RCW 59.18.230"
+        ],
+        "11": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        1,
+        2,
+        3
+      ],
+      "unplanted_yellow_clauses": {
+        "1": "1. TERM. The lease begins on July 1, 2024, and will continue on a month-to-month basis until either party provides a written thirty (30) day notice of termination. The Tenant shall vacate the premises promptly upon the lease ending.",
+        "2": "2. RENT. The Tenant agrees to pay a monthly rent of $2,950 due on the first (1st) day of each month. Rent not received by the fifth (5th) day of the month will be subject to a $50 late fee. Payments shall be made by check or electronic transfer as directed by the Landlord.",
+        "3": "3. SECURITY DEPOSIT. The Tenant shall pay a security deposit of $2,950, to be held in a trust account at First Sound Bank, 1101 Pacific Avenue Suite 300, Tacoma, WA 98402. The deposit may be withheld or deducted for unpaid rent, damage beyond normal wear and tear, or other breaches of this agreement"
+      },
+      "clauses_judged": 12,
       "protections_expected": [
         "Fire safety information"
       ],

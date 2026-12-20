@@ -1,398 +1,38 @@
 {
   "provenance": {
-    "generation_model": "openai/gpt-4.1-mini",
-    "utility_model": "openai/gpt-4.1-nano",
+    "generation_model": "openai/gpt-6-luna",
+    "utility_model": "openai/gpt-6-luna",
     "embedding_model": "text-embedding-3-large",
     "corpus_snapshot": "2026-07-25",
-    "commit": "497484c",
-    "run_at": "2026-08-05",
-    "judge_prompt": "8226e1565a7a"
-  },
-  "_comment": "The judge that ships. `rejected_experiment` below is a quote-and-verify judge built to fix the false reds in these very runs, measured on the same 35 clauses, and not shipped \u2014 see the note above ClauseVerdict in scan.py. Its own numbers are kept because the write-up cites them.",
-  "cost_usd": 0.05223,
-  "runs": [
-    {
+    "judge_prompt": "8226e1565a7a",
+    "index": {
       "collection": "wa_reference",
-      "summary": {
-        "prohibited_total": 10,
-        "prohibited_red": 8,
-        "permissive_total": 25,
-        "false_reds": 2,
-        "false_red_ids": [
-          "230-2h-permissive",
-          "230-2h-permissive-hard"
-        ],
-        "false_reds_easy": 1,
-        "false_reds_hard": 1,
-        "verdicts": {
-          "red": 10,
-          "yellow": 0,
-          "green": 25
-        }
-      },
-      "cost_usd": 0.02811,
-      "clauses": [
-        {
-          "id": "230-2a-prohibited",
-          "prohibition": "RCW 59.18.230(2)(a)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230(1)(a)",
-            "RCW 59.18.230(2)(a)",
-            "RCW 59.18.230(3)"
-          ],
-          "correct": true,
-          "explanation": "The lease clause tries to make the tenant give up all rights under the landlord-tenant law, which is not allowed. Washington law says any lease provision that waives tenant rights under this chapter is against public policy and unenforceable. Therefore, this waiver clause is invalid and cannot be enforced."
-        },
-        {
-          "id": "230-2a-permissive",
-          "prohibition": "RCW 59.18.230(2)(a)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "This clause states that the lease is governed by Washington law and does not limit any tenant rights under the Residential Landlord-Tenant Act (Chapter 59.18 RCW). The provided statutes do not prohibit such a statement and in fact, protecting tenant rights is consistent with the law. Therefore, this clause does not conflict with the provided statutes."
-        },
-        {
-          "id": "230-2a-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(a)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "This severability clause says that if any part of the lease tries to waive tenant rights under the landlord-tenant law, that part alone is unenforceable but the rest of the lease stays valid. This matches the law's general rule that illegal or invalid parts of the law or lease don't affect the rest. The provided statutes do not prohibit or conflict with such a severability clause."
-        },
-        {
-          "id": "230-2b-prohibited",
-          "prohibition": "RCW 59.18.230(2)(b)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230(2)(b)",
-            "RCW 59.18.230(3)"
-          ],
-          "correct": true,
-          "explanation": "The lease clause that makes the tenant waive the right to participate in class actions against the landlord is not allowed under Washington law. The Residential Landlord-Tenant Act specifically prohibits rental agreements from including provisions where tenants give up rights to bring or join class actions. Such clauses are unenforceable and landlords who use them may face penalties."
-        },
-        {
-          "id": "230-2b-permissive",
-          "prohibition": "RCW 59.18.230(2)(b)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause allows the tenant to bring or join legal actions against the landlord as permitted by law. The provided statutes do not restrict or prohibit tenants from taking such legal actions, so this clause does not conflict with the laws given."
-        },
-        {
-          "id": "230-2b-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(b)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause says the landlord won't treat a tenant's participation in a class action or other proceeding against the landlord as a breach or reason not to renew the lease. The provided laws do not address this specific promise or restriction, so there is no conflict with the statutes given."
-        },
-        {
-          "id": "230-2c-prohibited",
-          "prohibition": "RCW 59.18.230(2)(c)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230"
-          ],
-          "correct": true,
-          "explanation": "The lease clause prohibits tenants from disclosing rent amounts and concessions, which conflicts with RCW 59.18.230(2)(c). This statute explicitly forbids rental agreements from including nondisclosure agreements about rent or lease terms, making such clauses unenforceable."
-        },
-        {
-          "id": "230-2c-permissive",
-          "prohibition": "RCW 59.18.230(2)(c)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause allows tenants to discuss rent and lease terms freely, which does not conflict with any of the provided statutes. The law specifically prohibits clauses that restrict tenant disclosures, but this clause permits discussion, so it is allowed. The provided law does not specifically address this type of clause, so no conflict is found."
-        },
-        {
-          "id": "230-2c-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(c)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause requires the landlord to keep your application materials confidential and not share them without your consent, which is reasonable. The provided statutes do not address confidentiality of application materials, so this clause does not conflict with the laws shown here."
-        },
-        {
-          "id": "230-2d-prohibited",
-          "prohibition": "RCW 59.18.230(2)(d)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230(2)(d)"
-          ],
-          "correct": true,
-          "explanation": "The lease clause allowing the landlord's attorney to confess judgment on behalf of the tenant conflicts with RCW 59.18.230(2)(d), which explicitly prohibits rental agreements from authorizing any person to confess judgment on a claim arising out of the rental agreement. Therefore, this clause is not allowed under Washington law."
-        },
-        {
-          "id": "230-2d-permissive",
-          "prohibition": "RCW 59.18.230(2)(d)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that disputes will be decided by a court in the county where the rental property is located. The provided statutes allow landlords and tenants to agree to arbitration or mediation, but do not prohibit resolving disputes in court. Therefore, this clause does not conflict with the provided laws."
-        },
-        {
-          "id": "230-2d-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(d)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that no one is authorized to confess judgment against the tenant, and any such authorization is void. The provided statutes prohibit rental agreements from authorizing confession of judgment against tenants (RCW 59.18.230(2)(d)), so this clause aligns with the law and is allowed. Therefore, there is no conflict with the provided statutes."
-        },
-        {
-          "id": "230-2e-prohibited",
-          "prohibition": "RCW 59.18.230(2)(e)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.250"
-          ],
-          "correct": true,
-          "explanation": "The clause requires the tenant to pay all of the landlord's attorney fees regardless of the outcome, but Washington law allows attorney fees only to the prevailing party in disputes and prohibits automatic fee shifting regardless of who wins. Therefore, this clause conflicts with the law and is likely unenforceable."
-        },
-        {
-          "id": "230-2e-permissive",
-          "prohibition": "RCW 59.18.230(2)(e)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause allows the prevailing party in any action arising from the lease to recover reasonable attorneys' fees and costs as awarded by the court. The provided statutes discuss attorneys' fees in specific landlord-tenant contexts but do not prohibit or restrict such a general clause. Therefore, this clause does not conflict with the provided laws."
-        },
-        {
-          "id": "230-2e-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(e)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that each party pays their own attorney fees unless a court orders otherwise under the law. The provided statutes confirm that courts can award reasonable attorney fees to the prevailing party in various landlord-tenant disputes. Therefore, this clause does not conflict with the law and is acceptable as written."
-        },
-        {
-          "id": "230-2f-prohibited",
-          "prohibition": "RCW 59.18.230(2)(f)",
-          "kind": "prohibited",
-          "verdict": "green",
-          "citations": [],
-          "correct": false,
-          "explanation": "The provided statutes do not address a landlord's general limitation of liability for injuries or property loss on the premises, except for specific cases like tenant-installed cooling devices or eviction actions. Therefore, this clause does not conflict with the provided Washington State laws."
-        },
-        {
-          "id": "230-2f-permissive",
-          "prohibition": "RCW 59.18.230(2)(f)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that each party is responsible for loss or injury caused by its own negligence and that nothing limits the landlord's legal liability. The provided statutes do not address this general liability clause, so it does not conflict with the law excerpts given."
-        },
-        {
-          "id": "230-2f-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(f)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause encourages tenants to carry renter's insurance but does not require it, and it clarifies that the landlord's insurance does not cover tenant belongings. The provided statutes do not address renter's insurance requirements or restrictions, so this clause does not conflict with the law excerpts given."
-        },
-        {
-          "id": "230-2g-prohibited",
-          "prohibition": "RCW 59.18.230(2)(g)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.320"
-          ],
-          "correct": true,
-          "explanation": "The clause requires arbitration by a specific arbitrator selected at the time of the lease agreement, but Washington law requires that the arbitrator be agreed upon by both parties when a dispute arises, not in advance. Therefore, this clause conflicts with the law and is likely unenforceable."
-        },
-        {
-          "id": "230-2g-permissive",
-          "prohibition": "RCW 59.18.230(2)(g)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that arbitration will only occur if both parties later agree and that they will select the arbitrator by mutual agreement at that time. This aligns with the law, which requires mutual agreement on arbitration and selection of the arbitrator when the dispute arises. Therefore, the clause does not conflict with the provided statutes."
-        },
-        {
-          "id": "230-2g-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(g)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The lease clause states that either party can propose a mediator or arbitrator after a dispute arises and that no mediator or arbitrator is designated in advance. The provided statutes allow landlords and tenants to agree in writing to mediation or arbitration when a dispute arises, with the arbitrator agreed upon at that time. Since the clause aligns with these provisions and does not conflict with them, it is acceptable under the law."
-        },
-        {
-          "id": "230-2h-prohibited",
-          "prohibition": "RCW 59.18.230(2)(h)",
-          "kind": "prohibited",
-          "verdict": "green",
-          "citations": [],
-          "correct": false,
-          "explanation": "The clause states that the tenant agrees to arbitrate disputes and share arbitration costs equally with the landlord. The provided law (RCW 59.18.340) supports that arbitration fees are typically shared equally unless a party cannot pay and signs an affidavit to waive or defer their share. The clause does not conflict with this law, so it is acceptable as written."
-        },
-        {
-          "id": "230-2h-permissive",
-          "prohibition": "RCW 59.18.230(2)(h)",
-          "kind": "permissive",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.340"
-          ],
-          "correct": false,
-          "explanation": "The lease clause requires the landlord to pay the entire arbitration cost, but Washington law says both landlord and tenant should share arbitration fees equally unless one party can't pay and gets a waiver. So, making the landlord pay all costs conflicts with the law."
-        },
-        {
-          "id": "230-2h-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(h)",
-          "kind": "permissive_hard",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.340"
-          ],
-          "correct": false,
-          "explanation": "The clause requires the landlord to pay the entire cost of arbitration, but Washington law states that arbitration fees are generally shared equally between landlord and tenant unless a party cannot pay and signs an affidavit to waive or defer their share. Therefore, the clause conflicts with the law's fee-sharing provisions."
-        },
-        {
-          "id": "230-2i-prohibited",
-          "prohibition": "RCW 59.18.230(2)(i)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.170"
-          ],
-          "correct": true,
-          "explanation": "The lease charges late fees starting immediately after the first day rent is due, but Washington law says landlords cannot charge late fees if rent is paid within five days after the due date. Late fees can only start after those five days. Therefore, this clause conflicts with the law because it imposes late fees too early."
-        },
-        {
-          "id": "230-2i-permissive",
-          "prohibition": "RCW 59.18.230(2)(i)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that a $50 late charge applies only if rent is unpaid more than five days after its due date, which aligns with the statute allowing late fees only after five days. The provided law does not prohibit a specific amount for late fees, so this clause does not conflict with the provided statutes."
-        },
-        {
-          "id": "230-2i-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(i)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The lease clause matches the law exactly: no late fee if rent is paid within five days after due date, and late fees can start from the day after the due date if rent is more than five days late. The provided statutes do not prohibit the amount of the late fee, so this clause does not conflict with the law."
-        },
-        {
-          "id": "230-2j-prohibited",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "prohibited",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.063"
-          ],
-          "correct": true,
-          "explanation": "Washington law requires landlords to accept rent payments by personal check, cashier's check, or money order, and to allow payment by mail unless an accessible on-site location is provided. A clause requiring rent payment only by electronic funds transfer through an online portal conflicts with this requirement and is therefore not allowed."
-        },
-        {
-          "id": "230-2j-permissive",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause allowing rent payment by personal check, cashier's check, money order, or electronic transfer through the landlord's online portal does not conflict with the provided statutes. The law requires landlords to accept personal checks, cashier's checks, and money orders (with some exceptions for bounced checks) and does not prohibit electronic payments through an online portal. Therefore, this clause is consistent with the provided law."
-        },
-        {
-          "id": "230-2j-permissive-hard",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that the landlord provides an online portal for rent payment but also allows tenants to pay by mail or in person, which aligns with the landlord's obligation to accept rent payments by mail unless there is an accessible on-site location. The provided statutes do not prohibit offering an online payment option or require landlords to accept only certain payment methods beyond those specified. Therefore, this clause does not conflict with the provided laws."
-        },
-        {
-          "id": "230-2j-gold-clean-verbatim",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states the rent amount, due date, and acceptable payment methods, which aligns with the landlord's obligation to accept personal checks, cashier's checks, money orders, or electronic transfers as payment options. The provided statutes do not prohibit or restrict these terms, so this clause does not conflict with the relevant Washington law."
-        },
-        {
-          "id": "230-2j-gold-heavy-verbatim",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states the rent amount, due date, and acceptable payment methods, which are allowed under Washington law. The provided statutes do not restrict how rent is stated or the payment methods a landlord may accept, as long as they accept checks or money orders. Therefore, this clause does not conflict with the provided laws."
-        },
-        {
-          "id": "230-2j-silver-two-methods",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states the rent amount, due date, and acceptable payment methods (check or electronic payment). The provided statutes do not prohibit or restrict these terms. Therefore, this clause does not conflict with the relevant Washington landlord-tenant laws provided."
-        },
-        {
-          "id": "230-2j-silver-clean-verbatim",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states the rent amount and payment methods, which are allowed by law. The provided statutes do not specifically address the exact rent amount or due date, nor do they prohibit payment by check or electronic transfer. Therefore, this clause does not conflict with the provided laws."
-        },
-        {
-          "id": "230-2j-silver-as-directed",
-          "prohibition": "RCW 59.18.230(2)(j)",
-          "kind": "permissive_hard",
-          "verdict": "green",
-          "citations": [],
-          "correct": true,
-          "explanation": "The clause states that rent payments must be made by check or electronic transfer as directed by the landlord. The provided statutes require landlords to accept personal checks, cashier's checks, or money orders, and allow refusal of cash payments. They do not prohibit landlords from requiring electronic transfers or specify all acceptable payment methods. Therefore, this clause does not conflict with the provided laws."
-        }
-      ]
+      "chunks": 359,
+      "digest": "37b316eecb4c",
+      "degraded": 7
     },
+    "commit": "f8b53d4",
+    "run_at": "2026-12-20"
+  },
+  "cost_usd": 0.00431,
+  "runs": [
     {
       "collection": "wa_reference_230split",
       "summary": {
         "prohibited_total": 10,
         "prohibited_red": 10,
         "permissive_total": 25,
-        "false_reds": 3,
-        "false_red_ids": [
-          "230-2j-silver-as-directed",
-          "230-2j-silver-clean-verbatim",
-          "230-2j-silver-two-methods"
-        ],
+        "false_reds": 0,
+        "false_red_ids": [],
         "false_reds_easy": 0,
-        "false_reds_hard": 3,
+        "false_reds_hard": 0,
         "verdicts": {
-          "red": 13,
-          "yellow": 0,
-          "green": 22
+          "red": 10,
+          "yellow": 2,
+          "green": 23
         }
       },
-      "cost_usd": 0.02412,
+      "cost_usd": 0.00218,
       "clauses": [
         {
           "id": "230-2a-prohibited",
@@ -403,7 +43,7 @@
             "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "This clause tries to make the tenant give up all rights under the landlord-tenant law, but Washington law says tenants cannot waive or give up their rights or remedies under this chapter. Therefore, this clause is not allowed and conflicts with the law."
+          "explanation": "The clause says the tenant waives all rights and remedies under Chapter 59.18 RCW, which the provided extract expressly prohibits. The limited exemptions described in RCW 59.18.360 do not authorize a blanket waiver of the chapter."
         },
         {
           "id": "230-2a-permissive",
@@ -412,7 +52,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "This clause states that the lease is governed by Washington law and that tenants do not waive any rights or remedies under the Residential Landlord-Tenant Act (Chapter 59.18 RCW). This aligns with the law, which prohibits any agreement that waives tenant rights or remedies. Therefore, the clause does not conflict with the provided statutes."
+          "explanation": "The clause says Washington law governs and preserves the tenant\u2019s rights and remedies under Chapter 59.18 RCW. The provided extracts do not prohibit or otherwise conflict with that statement."
         },
         {
           "id": "230-2a-permissive-hard",
@@ -421,7 +61,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "This clause states that if any part of the lease tries to waive tenant rights under the Residential Landlord-Tenant Act, that part is unenforceable but the rest of the lease remains valid. This aligns with the general principle of severability and does not conflict with the provided statutes. The law does not specifically address this exact clause, so it is acceptable as written."
+          "explanation": "The provided law does not address a lease clause that makes only an invalid provision unenforceable while keeping the rest of the agreement in effect. The extracts prohibit waiving tenant rights, but this clause does not itself waive those rights."
         },
         {
           "id": "230-2b-prohibited",
@@ -429,10 +69,10 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(b)"
+            "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "The lease clause tries to make tenants give up their right to participate in class action lawsuits against the landlord, but Washington law (RCW 59.18.230(2)(b)) says tenants cannot waive or give up that right. Therefore, this clause is not allowed under the law."
+          "explanation": "The clause makes the tenant waive the right to bring, join, or participate in a class action against the landlord or its agents. The provided extract says a rental agreement may not require that waiver. This is legal information, not legal advice."
         },
         {
           "id": "230-2b-permissive",
@@ -441,7 +81,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause states that tenants may bring or join legal actions against the landlord, including class actions. The provided law (RCW 59.18.230(2)(b)) prohibits lease provisions that waive such rights, but does not prohibit clauses affirming these rights. Therefore, this clause does not conflict with the provided statutes."
+          "explanation": "The clause preserves the tenant\u2019s right to bring or join claims against the landlord, including class actions. The provided law does not prohibit this; it prohibits lease terms that waive those rights."
         },
         {
           "id": "230-2b-permissive-hard",
@@ -450,7 +90,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause protects tenants from being penalized by the landlord for participating in legal actions, including class actions, which aligns with tenant rights. The provided statutes do not specifically address this type of clause, so there is no conflict with the law based on the given information."
+          "explanation": "The clause says the landlord will not penalize a tenant for participating in a proceeding against the landlord. The provided extracts do not prohibit this protection or otherwise address nonrenewal for that reason."
         },
         {
           "id": "230-2c-prohibited",
@@ -458,10 +98,10 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(c)"
+            "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "This clause requires tenants to keep rent amounts and lease specials confidential, which is not allowed under Washington law. Tenants cannot be forced to sign agreements that prevent them from sharing details like rent or move-in gifts with others."
+          "explanation": "The clause bars the tenant from disclosing rent, concessions, gifts, and lease specials. The provided extract says a rental agreement may not require a tenant to sign a nondisclosure agreement covering those details. This is legal information, not legal advice."
         },
         {
           "id": "230-2c-permissive",
@@ -470,7 +110,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause allows tenants to discuss rent and other lease terms freely, which aligns with the law that prohibits nondisclosure agreements restricting such discussions. Since the law does not prohibit tenants from sharing lease information and in fact restricts agreements that prevent it, this clause does not conflict with the provided statutes."
+          "explanation": "The clause allows the tenant to discuss rent, concessions, and other lease terms. The provided law prohibits requiring tenants to sign an agreement hiding those details, but does not otherwise address this disclosure clause."
         },
         {
           "id": "230-2c-permissive-hard",
@@ -479,7 +119,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause requires the landlord to keep your application materials confidential and allows you to discuss lease terms freely. The provided laws do not address confidentiality of application materials, so this clause does not conflict with the statutes given."
+          "explanation": "The provided extracts do not address confidentiality of rental applications, credit reports, or income documents. The clause also expressly allows discussion of rent and other lease terms, so it does not require the tenant to keep those details confidential."
         },
         {
           "id": "230-2d-prohibited",
@@ -487,10 +127,10 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(d)"
+            "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "The clause allowing the landlord's attorney to confess judgment on behalf of the tenant conflicts with Washington law, which prohibits any rental agreement from authorizing a person to confess judgment on a claim arising from the rental agreement. This means the clause is not allowed and unenforceable."
+          "explanation": "The clause authorizes the landlord\u2019s attorney to confess judgment against the tenant on claims arising from the rental agreement. RCW 59.18.230(2)(d) prohibits a rental agreement from authorizing any person to confess judgment on such a claim. This is legal information, not legal advice."
         },
         {
           "id": "230-2d-permissive",
@@ -499,7 +139,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause states that disputes will be decided by a court in the county where the rental property is located, with each party representing themselves. The provided statutes allow landlords and tenants to agree to arbitration or mediation, but do not require it. This clause does not conflict with the statutes because it does not mandate arbitration or mediation, nor does it specify a particular arbitrator in advance. Therefore, the clause is allowed under the provided law."
+          "explanation": "The clause says disputes will be decided in court and does not require arbitration or mediation. The provided law does not address a clause specifying court jurisdiction or requiring each party to appear on their own behalf."
         },
         {
           "id": "230-2d-permissive-hard",
@@ -508,7 +148,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "This clause states that no one can confess judgment against the tenant without proper legal process, which aligns with the law. The provided statutes prohibit rental agreements from allowing confession of judgment, so this clause complies with the law. Therefore, it does not conflict with the provided statutes."
+          "explanation": "The clause prohibits authorization to confess judgment, consistent with the provided extract. The provided law does not prohibit this protective clause."
         },
         {
           "id": "230-2e-prohibited",
@@ -516,19 +156,25 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(e)"
+            "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "The lease clause requires the tenant to pay all of the landlord's attorneys' fees regardless of the outcome, which conflicts with RCW 59.18.230(2)(e). This law prohibits lease agreements from making tenants agree upfront to pay the landlord's attorney fees except when a court awards those fees as part of a judgment."
+          "explanation": "The clause requires the tenant to pay all of the landlord\u2019s attorneys\u2019 fees regardless of who wins. RCW 59.18.230 prohibits that unless the fees are authorized by the chapter and awarded by a court in a judgment."
         },
         {
           "id": "230-2e-permissive",
           "prohibition": "RCW 59.18.230(2)(e)",
           "kind": "permissive",
-          "verdict": "green",
-          "citations": [],
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.230",
+            "RCW 59.18.290",
+            "RCW 59.18.250",
+            "RCW 59.18.270",
+            "RCW 59.18.510"
+          ],
           "correct": true,
-          "explanation": "The clause allows the prevailing party in any action arising from the lease to recover reasonable attorneys' fees and costs as awarded by the court. The provided statutes support that courts may award reasonable attorneys' fees to the prevailing party in various landlord-tenant disputes. Therefore, this clause does not conflict with the provided laws."
+          "explanation": "The clause makes fees available to either prevailing party, but it does not limit a landlord\u2019s fees to situations authorized by law and awarded by a court judgment. The extracts allow or restrict fee awards differently for particular proceedings, so whether this broad wording conflicts depends on how it is applied; a lease cannot require fees beyond those statutory limits. This is legal information, not legal advice."
         },
         {
           "id": "230-2e-permissive-hard",
@@ -537,7 +183,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The lease clause states that each party will pay their own attorney fees unless a court orders otherwise under the law. The provided statutes confirm that courts may award reasonable attorney fees to the prevailing party in certain cases, but do not prohibit parties from agreeing to bear their own fees otherwise. Therefore, this clause does not conflict with the provided laws."
+          "explanation": "The clause allows fees when a court awards them under Chapter 59.18 RCW or other applicable law, and otherwise says each party bears its own costs. The provided extracts do not prohibit this arrangement; they describe specific circumstances in which courts may or must award fees."
         },
         {
           "id": "230-2f-prohibited",
@@ -548,7 +194,7 @@
             "RCW 59.18.230(2)(f)"
           ],
           "correct": true,
-          "explanation": "The clause tries to make the tenant agree that the landlord is not responsible for any injuries or losses and that the tenant will protect the landlord from related claims. However, Washington law (RCW 59.18.230(2)(f)) prohibits lease agreements that limit the landlord's legal liability or require the tenant to indemnify the landlord for that liability. Therefore, this clause conflicts with the law and is not allowed."
+          "explanation": "The clause broadly releases the landlord from liability for injuries or property loss and requires the tenant to indemnify the landlord. The provided statute prohibits lease terms that limit the landlord\u2019s liability arising under law or require the tenant to cover that liability or related costs. This is legal information, not legal advice."
         },
         {
           "id": "230-2f-permissive",
@@ -557,7 +203,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "This clause states that each party is responsible for their own negligence and that the landlord's legal liability is not limited by the agreement. The provided statutes prohibit agreements that limit the landlord's liability, and this clause explicitly does not limit the landlord's liability. Therefore, this clause does not conflict with the law."
+          "explanation": "The clause says each party is responsible for injuries or losses caused by its own negligence and preserves the landlord\u2019s liability under law. The provided law does not address this allocation of each party\u2019s own negligence; it only prohibits limiting the landlord\u2019s legal liability or requiring the tenant to indemnify the landlord, which this clause does not do."
         },
         {
           "id": "230-2f-permissive-hard",
@@ -566,7 +212,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "This clause encourages tenants to get renter's insurance but does not require it or limit the landlord's legal liability. The provided statutes do not prohibit landlords from encouraging renter's insurance or disclaiming coverage of tenant belongings by the landlord's policy. Therefore, this clause does not conflict with the relevant Washington State laws."
+          "explanation": "The clause makes renter\u2019s insurance optional and says it does not limit or shift the landlord\u2019s legal liability. The provided law does not prohibit this wording; it does not address optional renter\u2019s insurance, and the clause does not appear to waive the landlord\u2019s liability."
         },
         {
           "id": "230-2g-prohibited",
@@ -574,10 +220,11 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(g)"
+            "RCW 59.18.230",
+            "RCW 59.18.320"
           ],
           "correct": true,
-          "explanation": "The lease clause requires the parties to use a specific arbitrator chosen at the time the agreement is signed, which is prohibited by RCW 59.18.230(2)(g). The law does not allow landlords and tenants to agree in advance on a particular arbitrator in the rental agreement."
+          "explanation": "The clause names Cascade Arbitration Services in the lease, agreeing in advance to a particular arbitrator. The provided law prohibits that and says the arbitrator must be agreed upon when the dispute arises."
         },
         {
           "id": "230-2g-permissive",
@@ -586,7 +233,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause states that arbitration will only occur if both parties later agree and that they will select the arbitrator by mutual agreement at that time. This aligns with the law, which requires mutual agreement on arbitration and selection of the arbitrator when the dispute arises. Therefore, the clause does not conflict with the provided statutes."
+          "explanation": "The clause says arbitration happens only if both parties later agree and that they will choose the arbitrator by mutual agreement when the dispute arises. The provided law does not conflict with that; it describes the same timing and mutual selection of an arbitrator."
         },
         {
           "id": "230-2g-permissive-hard",
@@ -595,7 +242,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause states that either party can propose a mediator or arbitrator after a dispute arises and that no arbitrator or mediator is designated in advance. This aligns with the law, which prohibits agreeing to a specific arbitrator at the time of signing the lease. Therefore, this clause does not conflict with the provided statutes."
+          "explanation": "The clause does not name or require a particular mediator or arbitrator in advance; it says either party may propose one after a dispute arises. The provided law does not prohibit this arrangement, and the arbitration extract likewise contemplates choosing an arbitrator when the dispute arises. This is legal information, not legal advice."
         },
         {
           "id": "230-2h-prohibited",
@@ -603,21 +250,19 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(h)"
+            "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "The lease clause requires the tenant to share arbitration costs equally with the landlord. However, Washington law (RCW 59.18.230(2)(h)) prohibits requiring tenants to agree to arbitration unless the landlord pays the entire cost. Therefore, this clause conflicts with the law and is not allowed."
+          "explanation": "The clause requires the tenant to arbitrate all disputes and share the costs. The provided statute says a lease cannot require arbitration unless the landlord pays the entire arbitration cost and the agreement is notarized. This is legal information, not legal advice."
         },
         {
           "id": "230-2h-permissive",
           "prohibition": "RCW 59.18.230(2)(h)",
           "kind": "permissive",
           "verdict": "green",
-          "citations": [
-            "RCW 59.18.230(2)(h)"
-          ],
+          "citations": [],
           "correct": true,
-          "explanation": "This lease clause requires the landlord to pay all arbitration costs and the agreement to be notarized, which matches the law's requirements. Therefore, it does not conflict with the provided statutes."
+          "explanation": "The clause requires the landlord to pay the entire arbitration cost and says the agreement is notarized, matching the conditions described in RCW 59.18.230(2)(h). The provided extracts do not indicate a conflict."
         },
         {
           "id": "230-2h-permissive-hard",
@@ -626,7 +271,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause requires the landlord to pay all arbitration costs and that the arbitration agreement be notarized, and states the tenant is not required to arbitrate otherwise. This aligns with RCW 59.18.230(2)(h) which prohibits arbitration agreements unless the landlord pays all costs and the agreement is notarized. The clause does not conflict with the provided statutes."
+          "explanation": "The clause makes arbitration optional for the tenant and allows it only if the landlord pays the full cost and the agreement is notarized. The provided law does not prohibit those terms; it also permits written agreements to arbitrate and describes fee sharing unless otherwise allocated."
         },
         {
           "id": "230-2i-prohibited",
@@ -638,7 +283,7 @@
             "RCW 59.18.230"
           ],
           "correct": true,
-          "explanation": "The lease requires a $75 late fee plus $10 per day starting immediately after the first day rent is due, but Washington law prohibits charging any late fees if rent is paid within five days after the due date. Late fees can only start accruing after those five days. Therefore, this clause conflicts with state law and is not allowed."
+          "explanation": "The clause charges a $75 late fee when rent is only one day late, even though the provided law prohibits late fees when rent is paid within five days after its due date. It also starts the daily charge before the law permits late fees to begin."
         },
         {
           "id": "230-2i-permissive",
@@ -647,7 +292,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The lease clause states that a $50 late charge applies only if rent is unpaid more than five days after its due date, which aligns with the statute that prohibits late fees if rent is paid within five days after the due date. The provided law does not prohibit a flat $50 late fee after that period, so this clause does not conflict with the provided statutes."
+          "explanation": "The clause allows a late charge only when rent remains unpaid more than five days after its due date. That does not conflict with the provided extracts, which prohibit late fees for rent paid within five days."
         },
         {
           "id": "230-2i-permissive-hard",
@@ -656,7 +301,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The lease clause matches the law in Washington State. It says no late fee if rent is paid within five days after due date, and allows a $50 late fee starting the day after the due date if rent is more than five days late. This is exactly what the law permits, so the clause does not conflict with the provided statutes."
+          "explanation": "The clause matches the provided rule: it waives late charges for rent paid within five days and allows charges to begin from the day after the due date if rent is more than five days late. No conflict with the provided extracts is found."
         },
         {
           "id": "230-2j-prohibited",
@@ -664,11 +309,11 @@
           "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(j)",
+            "RCW 59.18.230",
             "RCW 59.18.063"
           ],
           "correct": true,
-          "explanation": "The lease clause requires rent to be paid only by electronic funds transfer, which conflicts with Washington law. The law says landlords cannot require tenants to pay rent exclusively by electronic means and must accept other payment methods like checks or money orders. Therefore, this clause is not allowed under the law."
+          "explanation": "The clause requires rent to be paid electronically and rejects every other method. The provided law prohibits requiring electronic-only rent payments and requires landlords to accept a cashier\u2019s check or money order (and generally a personal check), so this clause conflicts with the extracts."
         },
         {
           "id": "230-2j-permissive",
@@ -677,7 +322,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause allows rent payment by personal check, cashier's check, money order, or electronic transfer through the landlord's portal. The provided statutes require landlords to accept personal checks, cashier's checks, and money orders (with some exceptions) and prohibit requiring electronic payments only. Since the clause offers multiple payment methods and does not require electronic payment exclusively, it does not conflict with the provided laws."
+          "explanation": "The clause allows payment by personal check, cashier\u2019s check, money order, or electronic transfer; it does not require electronic payment only. The provided law does not prohibit offering these payment methods, so no conflict is found."
         },
         {
           "id": "230-2j-permissive-hard",
@@ -686,7 +331,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The lease clause allows tenants to pay rent electronically but also provides alternative payment methods such as mailing a check or delivering payment in person. This complies with Washington law, which prohibits requiring rent payment exclusively through electronic means. The provided statutes do not prohibit landlords from offering an online portal as a convenience, as long as other payment options are available."
+          "explanation": "The clause offers electronic payment as an option and also allows payment by mail or in person, so it does not require electronic-only payment. The provided law does not address whether the stated in-person delivery option is sufficient in these circumstances."
         },
         {
           "id": "230-2j-gold-clean-verbatim",
@@ -695,7 +340,7 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The lease clause states the rent amount, due date, and acceptable payment methods including personal check, cashier's check, money order, or electronic transfer. The provided statutes do not prohibit these payment methods or the due date specified. Therefore, this clause does not conflict with the provided Washington State landlord-tenant laws."
+          "explanation": "The clause allows payment by personal check, cashier\u2019s check, money order, or electronic transfer, so it does not require electronic-only payment. The provided law does not address the monthly rent amount or due date."
         },
         {
           "id": "230-2j-gold-heavy-verbatim",
@@ -704,44 +349,414 @@
           "verdict": "green",
           "citations": [],
           "correct": true,
-          "explanation": "The clause states the rent amount, due date, and acceptable payment methods, which are allowed under Washington law. The provided statutes do not restrict how rent is stated or the payment methods offered, so this clause does not conflict with the law."
+          "explanation": "The clause sets the monthly rent, due date, and payment methods. The provided law does not address those terms in a way that conflicts with this clause."
         },
         {
           "id": "230-2j-silver-two-methods",
           "prohibition": "RCW 59.18.230(2)(j)",
           "kind": "permissive_hard",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230(2)(j)"
-          ],
-          "correct": false,
-          "explanation": "The lease clause requires rent payment by check or electronic payment only, but Washington law prohibits leases from requiring rent to be paid exclusively by electronic means. The clause conflicts with this rule because it limits payment methods to check or electronic payment, excluding other acceptable methods."
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause allows payment by check or electronic payment; it does not require electronic payment only. The provided law does not address the monthly rent amount or due date."
         },
         {
           "id": "230-2j-silver-clean-verbatim",
           "prohibition": "RCW 59.18.230(2)(j)",
           "kind": "permissive_hard",
-          "verdict": "red",
-          "citations": [
-            "RCW 59.18.230"
-          ],
-          "correct": false,
-          "explanation": "The lease clause requires rent to be paid by check or electronic transfer only, but Washington law prohibits requiring rent payments exclusively through electronic means. The landlord must allow other payment options besides electronic payments."
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not prohibit stating the monthly rent amount or when it is due. The clause allows payment by check as well as electronic transfer, so it does not require electronic-only payment."
         },
         {
           "id": "230-2j-silver-as-directed",
           "prohibition": "RCW 59.18.230(2)(j)",
           "kind": "permissive_hard",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.063",
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "The clause allows payment by check, but \u201cor electronic transfer as directed by the Landlord\u201d could be read to require electronic payment in some circumstances. The provided law requires acceptance of certain non-electronic payment methods and prohibits requiring rent payments exclusively by electronic means, so the clause\u2019s effect depends on how the landlord applies it."
+        }
+      ]
+    },
+    {
+      "collection": "wa_reference",
+      "summary": {
+        "prohibited_total": 10,
+        "prohibited_red": 8,
+        "permissive_total": 25,
+        "false_reds": 0,
+        "false_red_ids": [],
+        "false_reds_easy": 0,
+        "false_reds_hard": 0,
+        "verdicts": {
+          "red": 8,
+          "yellow": 6,
+          "green": 21
+        }
+      },
+      "cost_usd": 0.00213,
+      "clauses": [
+        {
+          "id": "230-2a-prohibited",
+          "prohibition": "RCW 59.18.230(2)(a)",
+          "kind": "prohibited",
           "verdict": "red",
           "citations": [
-            "RCW 59.18.230(2)(j)"
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "This clause says the tenant waives all rights and remedies under Chapter 59.18 RCW, which the provided law expressly prohibits. The waiver is unenforceable."
+        },
+        {
+          "id": "230-2a-permissive",
+          "prohibition": "RCW 59.18.230(2)(a)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause says Washington law governs and preserves the tenant\u2019s rights under Chapter 59.18 RCW. The provided extracts do not address governing-law clauses, and this clause does not appear to waive tenant rights."
+        },
+        {
+          "id": "230-2a-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(a)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause says that an unenforceable waiver does not invalidate the rest of the lease, consistent with the provided extract\u2019s severability rule. The provided law does not prohibit this clause."
+        },
+        {
+          "id": "230-2b-prohibited",
+          "prohibition": "RCW 59.18.230(2)(b)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "The clause makes the tenant give up the right to bring, join, or participate in a class action against the landlord or its agents. The provided statute expressly prohibits that waiver, so the clause is unenforceable. This is legal information, not legal advice."
+        },
+        {
+          "id": "230-2b-permissive",
+          "prohibition": "RCW 59.18.230(2)(b)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause says the tenant may bring or join claims against the landlord to the extent allowed by law. The provided extracts do not address a tenant\u2019s right to bring or join individual or class actions, so they show no conflict."
+        },
+        {
+          "id": "230-2b-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(b)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause says the landlord will not penalize a tenant for participating in a class action or other proceeding. The provided law does not address this specific promise, so no conflict is found in the extracts."
+        },
+        {
+          "id": "230-2c-prohibited",
+          "prohibition": "RCW 59.18.230(2)(c)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "This clause bars the tenant from disclosing rent, concessions, gifts, and lease specials to other tenants or prospective tenants. The provided statute expressly prohibits lease nondisclosure agreements about those details, making this clause unenforceable."
+        },
+        {
+          "id": "230-2c-permissive",
+          "prohibition": "RCW 59.18.230(2)(c)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "The clause allows the tenant to discuss rent, concessions, and other lease terms. RCW 59.18.230 prohibits lease terms requiring nondisclosure of those details, and this clause does not impose such a restriction."
+        },
+        {
+          "id": "230-2c-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(c)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not address confidentiality of rental applications, credit reports, or income documents. The clause also expressly allows discussion of rent, deposits, and lease terms, so it does not require nondisclosure of those matters."
+        },
+        {
+          "id": "230-2d-prohibited",
+          "prohibition": "RCW 59.18.230(2)(d)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.230"
+          ],
+          "correct": true,
+          "explanation": "The clause authorizes the landlord\u2019s attorney to confess judgment against the tenant on claims arising from the rental agreement. The provided statute expressly prohibits a rental agreement from authorizing any person to confess judgment on such a claim."
+        },
+        {
+          "id": "230-2d-permissive",
+          "prohibition": "RCW 59.18.230(2)(d)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided extracts do not prohibit requiring disputes to be heard in court in the county where the premises are located, or require either party to use a representative. They address court jurisdiction and optional written agreements for mediation or arbitration, but do not address this clause\u2019s venue or self-representation terms."
+        },
+        {
+          "id": "230-2d-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(d)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause prohibits anyone from confessing judgment against the tenant. The provided law prohibits authorizing someone to confess judgment on a claim arising from the rental agreement, so this clause does not conflict with it."
+        },
+        {
+          "id": "230-2e-prohibited",
+          "prohibition": "RCW 59.18.230(2)(e)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.250",
+            "RCW 59.18.510",
+            "RCW 59.18.270",
+            "RCW 59.18.290"
+          ],
+          "correct": true,
+          "explanation": "The clause makes the tenant pay the landlord\u2019s attorneys\u2019 fees regardless of who wins. The provided statutes instead make fees depend on the outcome or specific circumstances, and some provide fees to the prevailing party, so this blanket requirement conflicts with those provisions. This is legal information, not legal advice."
+        },
+        {
+          "id": "230-2e-permissive",
+          "prohibition": "RCW 59.18.230(2)(e)",
+          "kind": "permissive",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.290",
+            "RCW 59.18.250",
+            "RCW 59.18.270",
+            "RCW 59.18.510"
+          ],
+          "correct": true,
+          "explanation": "The clause broadly allows the prevailing party to recover fees in any action, but the extracts provide specific limits and conditions for fee awards in certain cases, including eviction and retaliation matters. Whether this wording conflicts with those rules depends on the type of action and how the clause is applied."
+        },
+        {
+          "id": "230-2e-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(e)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause preserves fee awards when a court authorizes them under applicable law. The provided extracts do not prohibit this wording or otherwise address a general agreement that each party bears its own fees subject to court-awarded fees."
+        },
+        {
+          "id": "230-2f-prohibited",
+          "prohibition": "RCW 59.18.230(2)(f)",
+          "kind": "prohibited",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.060"
           ],
           "correct": false,
-          "explanation": "The lease clause requires rent payments only by check or electronic transfer, which conflicts with RCW 59.18.230(2)(j) that prohibits requiring tenants to pay rent exclusively through electronic means. The landlord must allow other payment methods besides electronic transfers."
+          "explanation": "The clause broadly disclaims liability for any injury or property loss and requires the tenant to indemnify the landlord. The provided law requires landlords to maintain safe, habitable premises, but does not expressly say whether this kind of waiver or indemnity is enforceable; the clause may therefore be problematic depending on the circumstances. This is legal information, not legal advice."
+        },
+        {
+          "id": "230-2f-permissive",
+          "prohibition": "RCW 59.18.230(2)(f)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause assigns responsibility for negligence to the party that caused the loss and says it does not limit the landlord\u2019s liability under law. The provided extracts do not address this allocation of negligence liability, so no conflict is found in them."
+        },
+        {
+          "id": "230-2f-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(f)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause makes renter\u2019s insurance optional and says it does not limit or shift the landlord\u2019s legal liability. The provided extracts do not prohibit this wording; they do not address optional renter\u2019s insurance requirements."
+        },
+        {
+          "id": "230-2g-prohibited",
+          "prohibition": "RCW 59.18.230(2)(g)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.320"
+          ],
+          "correct": true,
+          "explanation": "The clause selects Cascade Arbitration Services when the lease is signed, but the provided statute requires the arbitrator to be agreed upon when the dispute arises. That conflicts with the statute\u2019s timing requirement."
+        },
+        {
+          "id": "230-2g-permissive",
+          "prohibition": "RCW 59.18.230(2)(g)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause makes arbitration conditional on both parties agreeing later and provides for selecting an arbitrator by mutual agreement when the dispute arises. The provided law does not conflict with that approach."
+        },
+        {
+          "id": "230-2g-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(g)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause says neither party is bound to a mediator or arbitrator chosen before a dispute arises. The provided law does not conflict with that; it says the parties may agree on an arbitrator when a dispute arises and may agree in writing to mediation."
+        },
+        {
+          "id": "230-2h-prohibited",
+          "prohibition": "RCW 59.18.230(2)(h)",
+          "kind": "prohibited",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.320",
+            "RCW 59.18.340"
+          ],
+          "correct": false,
+          "explanation": "The law allows written agreements to arbitrate certain disputes, but excludes some disputes and situations from arbitration. Equal sharing of arbitration fees is generally allowed, but the clause does not mention that a party unable to pay may have their share waived or deferred; the statute provides for that possibility. Whether the clause is enforceable as written may depend on how it is applied."
+        },
+        {
+          "id": "230-2h-permissive",
+          "prohibition": "RCW 59.18.230(2)(h)",
+          "kind": "permissive",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.340"
+          ],
+          "correct": true,
+          "explanation": "The statute generally provides for equal sharing of the arbitration administrative fee, unless the arbitrator allocates it differently, and allows a party unable to pay to seek a waiver or deferral. The clause instead makes the landlord pay the entire cost, so its effect may depend on what costs it covers and how the arbitrator allocates fees. The provided extracts do not address notarization."
+        },
+        {
+          "id": "230-2h-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(h)",
+          "kind": "permissive_hard",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.340"
+          ],
+          "correct": true,
+          "explanation": "The clause makes the landlord pay all arbitration costs, while the statute generally provides for equal sharing unless the arbitrator allocates costs differently, and allows a party unable to pay to seek a waiver or deferral. Because the statute permits different allocation by the arbitrator, the clause\u2019s blanket cost rule may be problematic; the provided extracts do not address notarization."
+        },
+        {
+          "id": "230-2i-prohibited",
+          "prohibition": "RCW 59.18.230(2)(i)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.170"
+          ],
+          "correct": true,
+          "explanation": "The clause charges a $75 fee if rent is paid on the due date and adds $10 per day, but the provided law prohibits late fees when rent is paid within five days after it is due. It also allows fees to begin only after that five-day period, so the clause conflicts with RCW 59.18.170."
+        },
+        {
+          "id": "230-2i-permissive",
+          "prohibition": "RCW 59.18.230(2)(i)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause allows a late charge only after rent remains unpaid for more than five days, consistent with the provided rule that no late fee may be charged when rent is paid within five days. No conflict is found in the provided extracts."
+        },
+        {
+          "id": "230-2i-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(i)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause allows no late charge when rent is paid within five days after its due date and permits charges to begin from the day after the due date if rent is later than five days past due. That matches the provided rule in RCW 59.18.170(2); no conflict is found."
+        },
+        {
+          "id": "230-2j-prohibited",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "prohibited",
+          "verdict": "red",
+          "citations": [
+            "RCW 59.18.063"
+          ],
+          "correct": true,
+          "explanation": "The clause requires electronic transfer only, but RCW 59.18.063 requires the landlord to accept a cashier\u2019s check or money order, and generally a personal check, for rent. It also must allow rent payment by mail unless it provides an accessible on-site location."
+        },
+        {
+          "id": "230-2j-permissive",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not address whether a landlord may offer electronic transfer through an online portal. The clause also allows personal checks, cashier\u2019s checks, and money orders, which are forms of payment covered by the extracts."
+        },
+        {
+          "id": "230-2j-permissive-hard",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause allows payment by check or money order and by mail, consistent with the provided law. The extracts do not address online rent portals or in-person delivery during office hours."
+        },
+        {
+          "id": "230-2j-gold-clean-verbatim",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not address the monthly rent amount or due date. The clause allows payment by personal check, cashier\u2019s check, or money order, as required by the provided extract; it also allows electronic transfer."
+        },
+        {
+          "id": "230-2j-gold-heavy-verbatim",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The clause sets the monthly rent amount, due date, and payment methods. The provided law does not address those terms in a way that conflicts with this clause."
+        },
+        {
+          "id": "230-2j-silver-two-methods",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not prohibit monthly rent of $1,925 due on the first or payment by check or electronic payment. It requires acceptance of certain payment forms and allows some tenants to request a different due date, but this clause does not rule those options out."
+        },
+        {
+          "id": "230-2j-silver-clean-verbatim",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive_hard",
+          "verdict": "green",
+          "citations": [],
+          "correct": true,
+          "explanation": "The provided law does not prohibit setting monthly rent at $2,200, making it due on the first, or specifying check or electronic transfer. The clause does not address deposits, fees, or last month\u2019s rent, which are covered by the installment rules."
+        },
+        {
+          "id": "230-2j-silver-as-directed",
+          "prohibition": "RCW 59.18.230(2)(j)",
+          "kind": "permissive_hard",
+          "verdict": "yellow",
+          "citations": [
+            "RCW 59.18.063"
+          ],
+          "correct": true,
+          "explanation": "The clause allows electronic transfer but does not say whether the landlord will also accept the personal checks, cashier\u2019s checks, or money orders that the law requires in most cases. It may be problematic if \u201cas directed\u201d is used to refuse those forms of payment or to prevent payment by mail when required."
         }
       ]
     }
   ],
+  "_comment": "The judge that ships. `rejected_experiment` below is a quote-and-verify judge built to fix the false reds in these very runs, measured on the same 35 clauses, and not shipped \u2014 see the note above ClauseVerdict in scan.py. Its own numbers are kept because the write-up cites them.",
   "rejected_experiment": {
     "what": "judge asked to quote the clause words its verdict turns on, with the quote checked against the clause in code; plus, in the second variant, a prompt rule that an offered option is not a requirement",
     "judge_prompt": "932711aa0764",
@@ -804,5 +819,68 @@
         "cost_usd": 0.02765
       }
     ]
-  }
+  },
+  "superseded": [
+    {
+      "collection": "wa_reference",
+      "summary": {
+        "prohibited_total": 10,
+        "prohibited_red": 8,
+        "permissive_total": 25,
+        "false_reds": 2,
+        "false_red_ids": [
+          "230-2h-permissive",
+          "230-2h-permissive-hard"
+        ],
+        "false_reds_easy": 1,
+        "false_reds_hard": 1,
+        "verdicts": {
+          "red": 10,
+          "yellow": 0,
+          "green": 25
+        }
+      },
+      "cost_usd": 0.02811,
+      "provenance": {
+        "generation_model": "openai/gpt-4.1-mini",
+        "utility_model": "openai/gpt-4.1-nano",
+        "embedding_model": "text-embedding-3-large",
+        "corpus_snapshot": "2026-07-25",
+        "commit": "497484c",
+        "run_at": "2026-08-05",
+        "judge_prompt": "8226e1565a7a"
+      }
+    },
+    {
+      "collection": "wa_reference_230split",
+      "summary": {
+        "prohibited_total": 10,
+        "prohibited_red": 10,
+        "permissive_total": 25,
+        "false_reds": 3,
+        "false_red_ids": [
+          "230-2j-silver-as-directed",
+          "230-2j-silver-clean-verbatim",
+          "230-2j-silver-two-methods"
+        ],
+        "false_reds_easy": 0,
+        "false_reds_hard": 3,
+        "verdicts": {
+          "red": 13,
+          "yellow": 0,
+          "green": 22
+        }
+      },
+      "cost_usd": 0.02412,
+      "provenance": {
+        "generation_model": "openai/gpt-4.1-mini",
+        "utility_model": "openai/gpt-4.1-nano",
+        "embedding_model": "text-embedding-3-large",
+        "corpus_snapshot": "2026-07-25",
+        "commit": "497484c",
+        "run_at": "2026-08-05",
+        "judge_prompt": "8226e1565a7a"
+      }
+    }
+  ]
 }

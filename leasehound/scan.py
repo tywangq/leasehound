@@ -505,6 +505,15 @@ def classify_document(clauses: list[str],
     return DocumentCheck.model_validate_json(response.choices[0].message.content)
 
 
+# Scan mode reads a copy of the state index in which RCW 59.18.230(2)'s ten prohibited
+# provisions are indexed one per chunk (scripts/build_enumerated_collection.py). In the
+# shared index that catalog is one smeared embedding and never reaches the judge for an
+# exculpation clause. Rejected in July on gpt-4.1-mini for false reds on payment
+# clauses; shipped 2026-12-19 on gpt-6-luna, where it beat the shared index on both
+# recall and false reds (evaluation/README.md). Ask mode stays on the shared index.
+SCAN_COLLECTIONS = {"wa": "wa_reference_230split"}
+
+
 def scan_config(state: str = "wa", collection: str | None = None) -> PipelineConfig:
     # The clause text is its own query, so ask mode's rewrite/grade/rerank
     # stages have nothing to add here. Hybrid retrieval was measured and
@@ -514,7 +523,7 @@ def scan_config(state: str = "wa", collection: str | None = None) -> PipelineCon
     # `collection` exists so an experimental index can be put through the paid
     # gold set as a precision gate without editing the shipped default.
     return PipelineConfig(
-        collection=collection or f"{state}_reference",
+        collection=collection or SCAN_COLLECTIONS.get(state, f"{state}_reference"),
         dual_query=False, grader=False, rerank=False,
         retrieval_k=STATUTES_PER_CLAUSE,
     )

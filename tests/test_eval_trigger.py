@@ -164,7 +164,8 @@ def test_the_dearest_two_are_dispatch_only():
 # only on a cache miss, and what it costs is the ~$0.10 of ingestion, not an eval.
 FREE_STEPS = {
     "Gate on API key", "Install", "Restore vector store",
-    "Build vector store (cache miss)", "Say which index these scores are against",
+    "Build vector store (cache miss)", "Build the scan-mode index if missing",
+    "Say which index these scores are against",
 }
 
 

@@ -1,19 +1,21 @@
-"""Export just the collection the app serves, for the container to ship.
+"""Export just the collections the app serves, for the container to ship.
 
 The demo image bakes the vector store in — that is what makes the container
 stateless and lets it scale to zero. But `vector_db/` is a *development* store:
 alongside `wa_reference` (the 359 chunks the app queries) it accumulated the
 three ablation collections the evaluation needs — `_naive`, `_plain`, and
-`_230split`, the last one an experiment that was measured and rejected. Copying
+`_230split` (rejected in July, now the scan-mode index). Copying
 the directory into the image shipped 1655 chunks to serve 359, plus whatever
 segment directories earlier rebuilds had orphaned, and every megabyte is paid
 for again on each cold start.
 
 So the image gets a purpose-built store instead of a copy of a dev artifact.
-This writes a fresh Chroma at `vector_db_runtime/`, holding one collection:
+This writes a fresh Chroma at `vector_db_runtime/`, holding the collections the app
+queries: `wa_reference` for ask mode and, since 2026-12-19, `wa_reference_230split`
+for scan mode (see scan.SCAN_COLLECTIONS):
 
     python -m scripts.export_runtime_db
-    python -m scripts.export_runtime_db --collection wa_reference --force
+    python -m scripts.export_runtime_db --force
 
 It costs nothing. Every chunk already has an embedding in the source store, so
 this reads the vectors and writes them back — no model is called, which also
@@ -33,6 +35,7 @@ from pathlib import Path
 from chromadb import PersistentClient
 
 from leasehound.retrieval import DB_PATH, PipelineConfig, chunk_order
+from leasehound.scan import scan_config
 
 DEFAULT_TARGET = Path(__file__).parent.parent / "vector_db_runtime"
 
@@ -63,8 +66,10 @@ def export(source_path: str, target_path: Path, name: str) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--collection", default=PipelineConfig.collection,
-                        help="The collection the app serves; everything else stays behind")
+    parser.add_argument("--collection", nargs="+",
+                        default=[PipelineConfig.collection, scan_config("wa").collection],
+                        help="The collections the app serves (ask mode, scan mode); "
+                             "everything else stays behind")
     parser.add_argument("--source", default=DB_PATH)
     parser.add_argument("--target", default=str(DEFAULT_TARGET))
     parser.add_argument("--force", action="store_true",
@@ -80,9 +85,10 @@ def main() -> None:
         shutil.rmtree(target_path)
 
     source_mb = directory_size_mb(Path(args.source))
-    count = export(args.source, target_path, args.collection)
+    for name in dict.fromkeys(args.collection):
+        count = export(args.source, target_path, name)
+        print(f"{name}: {count} chunks -> {target_path}")
     target_mb = directory_size_mb(target_path)
-    print(f"{args.collection}: {count} chunks -> {target_path}")
     print(f"{source_mb} MB (development store, all collections) "
           f"-> {target_mb} MB (runtime store)")
 

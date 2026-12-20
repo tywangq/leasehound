@@ -35,7 +35,7 @@ nothing here identified the fourth.)
 
 <a id="how-to-read-these-numbers"></a>**How to read these numbers.** Every table here is one run, and `temperature=0` is not determinism — one baseline row moved by a clause between two runs, and borderline verdicts can flip. Treat a gap of one or two questions as a tie. The six hand-labeled leases are the acceptance bar; the generated set's labels are verified by construction rather than authoritative; and the LLM judges share a model family with the systems they grade, mitigated by grading against reference statute text instead of taste. Each section adds only the caveats specific to it.
 
-Artifacts live beside this file: 20 `.json` results, of which 15 carry a `provenance`
+Artifacts live beside this file: 20 `.json` results, of which 17 carry a `provenance`
 stamp — generation, utility and embedding model, corpus snapshot, commit, run date, and
 a digest of the judge's prompt and answer schema. That last field was added after three
 judge configurations were measured against these sets in one afternoon and only the
@@ -44,18 +44,17 @@ Stamped: `ask_cost_results.json`, `checklist_coverage_results.json`,
 `enumerated_split_results.json`,
 `injection_results.json`, `jurisdiction_results.json`, `permissive_results.json`,
 `real_format_results.json`, `router_results.json`,
-`scan_cost_summary.json`, `scan_retrieval_results.json` (gold manifest), and
-`scan_retrieval_silver.json` (the
-40-lease one). Two more carry commit and date only — `concurrency_results.json`,
+`scan_cost_summary.json`, `scan_results.json` (**the gold set that is the acceptance
+bar**), `scan_retrieval_results.json` (gold manifest), `scan_retrieval_silver.json`
+(the 40-lease one), and `synthetic_results.json`. The two scan artifacts gained their
+stamp when they were re-run for the 2026-12-19 model migration. Two more carry commit and date only — `concurrency_results.json`,
 which stubs the LLM layer completely, and `cold_start_results.json`, which fetches a
 static page over HTTP — because naming three models on a run that called none of
-them would imply they were involved. These 5 do not:
+them would imply they were involved. These 3 do not:
 
 - `baseline_results.json`
 - `enumerated_index.json`
 - `hybrid_scan_results.json`
-- `scan_results.json` — **the gold set that is the acceptance bar**
-- `synthetic_results.json`
 
 Nor do the three append-style logs, `results.jsonl`, `generation_results.jsonl` and
 `results_v1_append_merge.jsonl`, where the stamp would have to sit on every row and
@@ -126,7 +125,7 @@ The scanner is measured against hand-labeled synthetic leases (`evaluation/lease
 | planted violations flagged red (strict recall) | **18/18** |
 | false reds on ordinary clauses | **0** (precision 1.000) |
 | red flags citing an acceptable section | 18/18 |
-| missing-protections exact set match | 6/6 leases |
+| missing-protections exact set match | 4/6 leases (6/6 on gpt-4.1-mini, see below) |
 
 ```bash
 python -m evaluation.eval_scan
@@ -136,17 +135,36 @@ Specific caveat: the fire-safety checklist item is a known borderline case — a
 
 ### Model migration — gpt-4.1-mini → gpt-6-luna (2026-12-19)
 
-OpenAI shut off gpt-4.1-nano and retires gpt-4.1-mini on 2027-01-14, so the default moved to gpt-6-luna with `reasoning_effort="none"` (the only setting that still accepts `temperature=0`). Every number in this file above this note was measured on gpt-4.1-mini. Same day, same index (`37b316eecb4c`), same judge prompt (`8226e1565a7a`), gold set:
+OpenAI shut off gpt-4.1-nano and retires gpt-4.1-mini on 2027-01-14, so the default moved to gpt-6-luna with `reasoning_effort="none"` (the only setting that still accepts `temperature=0`). Unless a section says otherwise, the numbers elsewhere in this file were measured on gpt-4.1-mini. The table above is the shipped configuration after this change: gpt-6-luna judging against the split scan index.
 
-| | gpt-4.1-mini | gpt-6-luna, effort none | gpt-6-luna, effort low |
+**Swapping the model alone lost two reds.** Same day, same index (`37b316eecb4c`), same judge prompt (`8226e1565a7a`), gold set:
+
+| shared index | gpt-4.1-mini | gpt-6-luna, effort none | gpt-6-luna, effort low |
 | --- | --- | --- | --- |
 | strict recall | 18/18 | 16/18 | 16/18 |
 | lenient recall (red or yellow) | 18/18 | 18/18 | 18/18 |
-| false reds | 1 | **0** | 0 |
+| false reds | 1 | 0 | 0 |
 | protections exact | 6/6 | 5/6 | 4/6 |
-| cost per sample-lease scan | — | $0.0047 | $0.0049 |
 
-**Both lost reds are the exculpation clause, and they are the 230 retrieval gap below, not a new failure.** RCW 59.18.230(2)(f) prohibits exactly these clauses, but its chunk ranks 9th and 18th for them with k = 6, so the judge only sees RCW 59.18.060. gpt-4.1-mini called them red anyway from .060; gpt-6-luna follows "the ONLY law you may rely on" literally and says yellow. The other regression is real: on the sample lease it reports the deposit and move-in checklist protections as missing although clause 4 mentions both. The 40-lease set has not been re-run on the new model.
+Both lost reds were the exculpation clause, and both were the [230 retrieval gap](#scan-mode-retrieval--one-miss-and-three-fixes-that-did-not-ship). RCW 59.18.230(2)(f) prohibits exactly these clauses, but in the shared index its chunk ranked 9th and 18th for them with k = 6, so the judge only saw RCW 59.18.060. gpt-4.1-mini called them red anyway; gpt-6-luna follows "the ONLY law you may rely on" literally and said yellow.
+
+**So the split index was put back through all three gates it had been rejected on**, now with gpt-6-luna judging:
+
+| gpt-6-luna | shared index | split index |
+| --- | --- | --- |
+| 35 labelled clauses: prohibitions red | 8/10 | **10/10** |
+| 35 labelled clauses: false reds on 25 lawful | 0 | **0** |
+| gold: strict recall · false reds | 16/18 · 0 | **18/18 · 0** |
+| 40 leases: planted violations red | 56/61 | **61/61** |
+| 40 leases: reds outside the label set | 14 | **9** |
+
+It passes every gate. The three terse payment clauses ("by check or electronic payment") that produced the July false reds now come back lawful, and the labelled-set result reproduced exactly on a second run. On the 40-lease set the split's 9 reds outside the label set are all also red under the shared index, so it adds none and removes five. **Scan mode now reads `wa_reference_230split` (`scan.SCAN_COLLECTIONS`); ask mode stays on `wa_reference`, so its numbers did not move.**
+
+Those 9 were read by hand. Eight are real violations the generator wrote without being asked to: three late fees that start on day 5, inside RCW 59.18.170's five days; four "either party may end the month-to-month tenancy on 20 or 30 days' notice" terms, which RCW 59.18.650 forbids for the landlord without cause; and a house-rule change on two weeks' notice where RCW 59.18.140(2) requires 30 days. One is a real false red: `011` clause 1, a $100 fee only after rent is five days late, which is compliant. So 61/70 = .871 is the lower bound, and the audited figure is one false red, the same count the July audit found on gpt-4.1-mini.
+
+What did not improve: protections exact fell to 4/6 on the gold set (38/40 on the 40-lease set). That pass does not use the index; gpt-6-luna reads a deposit clause that names a bank and a move-in checklist as not stating them. It is the next thing to fix. The index cost is the runtime store growing from one collection to two (19 MB).
+
+Cost: about $0.38 for the whole migration, including about $0.30 for this round, most of it the two 40-lease runs.
 
 ## No-retrieval baseline — the same leases and model, closed-book
 
@@ -334,6 +352,8 @@ python -m evaluation.eval_scan_retrieval --manifest evaluation/leases_synthetic/
 ```
 
 ### Three candidate fixes, none shipped
+
+> **Update, 2026-12-19:** the third fix below, the enumerated split, shipped for scan mode after the move to gpt-6-luna, which passed the gates it failed here on gpt-4.1-mini. See [the migration note](#model-migration--gpt-41-mini--gpt-6-luna-2026-12-19). The write-up below is kept as measured in July.
 
 **Hybrid retrieval was the first.** Scan mode looked like its natural home, because there the query *is* legal text — the clause itself. Recall held at 18/18, but **two false reds appeared, one on the fully compliant lease**, dropping precision 1.000 → .900. The mechanism is the same property that makes .230 hard to embed, working in reverse: a catalog of prohibited clause types shares vocabulary with nearly any clause, so handing the judge a list of illegal terms biases it toward finding one, and it produced a plainly wrong reading of a compliant late-fee clause. Down-weighting the channel cannot rescue it either — the sections behind the false reds outrank the target in *both* channels, so any threshold admitting the good case admits the bad ones first (ranks in `bm25.py`'s docstring). The rejected run is kept in `evaluation/hybrid_scan_results.json`; `scan_results.json` stays the shipped configuration, so the canonical artifact never describes a setting the product doesn't use.
 

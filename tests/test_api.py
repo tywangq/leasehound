@@ -70,7 +70,7 @@ def test_health_needs_no_token_and_says_which_law_it_knows():
     body = TestClient(api).get("/v1/health").json()
     assert body["status"] == "ok"
     assert body["corpus_snapshot"] == scan.CORPUS_SNAPSHOT
-    assert body["collection"] == "wa_reference"
+    assert body["collection"] == "wa_reference_230split"  # scan mode's index
 
 
 def test_paid_routes_are_shut_when_no_token_is_configured(monkeypatch, tmp_path):

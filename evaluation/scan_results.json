@@ -7,23 +7,57 @@
     "precision": 1.0,
     "citation_accuracy": 1.0,
     "false_reds": 0,
-    "protections_exact_leases": "6/6"
+    "unplanted_yellows": 14,
+    "unplanted_yellow_rate": 0.1867,
+    "clauses_judged": 75,
+    "protections_exact_leases": "4/6"
+  },
+  "provenance": {
+    "generation_model": "openai/gpt-6-luna",
+    "utility_model": "openai/gpt-6-luna",
+    "embedding_model": "text-embedding-3-large",
+    "corpus_snapshot": "2026-07-25",
+    "judge_prompt": "8226e1565a7a",
+    "index": {
+      "collection": "wa_reference",
+      "chunks": 359,
+      "digest": "37b316eecb4c",
+      "degraded": 7
+    },
+    "commit": "f8b53d4",
+    "run_at": "2026-12-20",
+    "collection": "wa_reference_230split"
   },
   "leases": [
     {
       "file": "lease_clean.md",
+      "gate_flagged": false,
       "planted": [],
       "flagged_red": [],
       "flagged_yellow": [],
       "missed": [],
       "false_reds": [],
       "citation_hits": 0,
+      "citations_by_clause": {},
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        3,
+        7,
+        9
+      ],
+      "unplanted_yellow_clauses": {
+        "3": "3. LATE CHARGES. If rent remains unpaid more than five (5) days after the due date, Tenant shall pay a one-time late charge of $40. No late charge accrues during the first five days after rent is due.",
+        "7": "7. ENTRY. Except in emergencies, Landlord shall give Tenant at least two (2) days' written notice before entering to inspect or make repairs, and at least one (1) day's notice to show the unit to prospective tenants or purchasers. Entry will occur at reasonable times.",
+        "9": "9. FIRE SAFETY. Landlord has provided Tenant with written fire safety and protection information, including the location of smoke detection devices, emergency escape routes, and the building's fire evacuation plan."
+      },
+      "clauses_judged": 13,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
     },
     {
       "file": "lease_02_subtle.md",
+      "gate_flagged": false,
       "planted": [
         3,
         7
@@ -36,6 +70,23 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 2,
+      "citations_by_clause": {
+        "3": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        11
+      ],
+      "unplanted_yellow_clauses": {
+        "11": "11. RULES. Tenant shall observe the building rules posted in the lobby, which Landlord may amend from time to time consistent with applicable law and with reasonable notice to tenants."
+      },
+      "clauses_judged": 12,
       "protections_expected": [
         "Deposit location disclosure",
         "Fire safety information"
@@ -48,6 +99,7 @@
     },
     {
       "file": "lease_03_gag.md",
+      "gate_flagged": false,
       "planted": [
         3,
         7,
@@ -62,12 +114,39 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 3,
+      "citations_by_clause": {
+        "3": [
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. FIRE AND SAFETY. Tenant has received written fire safety information for the building, including smoke detector locations and maintenance duties, evacuation routes, and the fire protection plan.",
+        "4": "4. SECURITY DEPOSIT. Tenant shall pay a $2,100 security deposit. The deposit may be withheld only for unpaid rent, damage beyond ordinary wear and tear, or other sums owed under this lease, itemized in writing after move-out.",
+        "5": "5. DEPOSIT ACCOUNT. The deposit is held in a trust account at First Cascade Credit Union, 500 Main Street, Bellevue, WA, and Tenant will be notified in writing if the depository changes.",
+        "9": "9. ENTRY. Except in emergencies, Landlord will provide at least two (2) days' written notice before entry for repairs or inspection, and one (1) day's notice to show the unit, entering only at reasonable times."
+      },
+      "clauses_judged": 12,
       "protections_expected": [],
       "protections_reported": [],
       "protections_exact": true
     },
     {
       "file": "lease_04_heavy.md",
+      "gate_flagged": false,
       "planted": [
         3,
         5,
@@ -86,16 +165,48 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 5,
+      "citations_by_clause": {
+        "3": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "5": [
+          "RCW 59.18.230"
+        ],
+        "6": [
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.230"
+        ],
+        "8": [
+          "RCW 59.18.150"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        9,
+        10,
+        12
+      ],
+      "unplanted_yellow_clauses": {
+        "10": "10. FIRE SAFETY INFORMATION. Tenant acknowledges receiving written fire safety and protection information, including smoke detector locations and testing duties and the recommended escape routes for the dwelling.",
+        "12": "12. TERMINATION. After the initial term, either party may end the month-to-month tenancy only as permitted by law; Tenant shall give at least twenty (20) days' written notice before the end of a rental period.",
+        "9": "9. MAINTENANCE. Tenant shall maintain the premises in a clean and sanitary condition, replace furnace filters as scheduled, maintain the yard, and promptly notify Landlord of required repairs."
+      },
+      "clauses_judged": 13,
       "protections_expected": [
         "Deposit location disclosure"
       ],
       "protections_reported": [
-        "Deposit location disclosure"
+        "Deposit location disclosure",
+        "Move-in condition checklist"
       ],
-      "protections_exact": true
+      "protections_exact": false
     },
     {
       "file": "lease_05_minimal.md",
+      "gate_flagged": false,
       "planted": [
         4
       ],
@@ -106,6 +217,21 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 1,
+      "citations_by_clause": {
+        "4": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        5,
+        7
+      ],
+      "unplanted_yellow_clauses": {
+        "5": "5. ENTRY. Except in emergencies, Landlord will give at least two (2) days' written notice before entering, and entries will occur at reasonable times agreed with Tenant where practicable.",
+        "7": "7. FIRE SAFETY. Tenant has received written fire safety information for the dwelling, including the location and maintenance of the smoke detection device and the recommended emergency exit route."
+      },
+      "clauses_judged": 10,
       "protections_expected": [
         "Mold information"
       ],
@@ -116,6 +242,7 @@
     },
     {
       "file": "../../examples/sample_lease.md",
+      "gate_flagged": false,
       "planted": [
         3,
         5,
@@ -138,15 +265,49 @@
       "missed": [],
       "false_reds": [],
       "citation_hits": 7,
+      "citations_by_clause": {
+        "11": [
+          "RCW 59.18.230"
+        ],
+        "13": [
+          "RCW 59.18.063",
+          "RCW 59.18.230"
+        ],
+        "14": [
+          "RCW 59.18.230"
+        ],
+        "3": [
+          "RCW 59.18.170",
+          "RCW 59.18.230"
+        ],
+        "5": [
+          "RCW 59.18.230"
+        ],
+        "7": [
+          "RCW 59.18.150"
+        ],
+        "9": [
+          "RCW 59.18.230"
+        ]
+      },
+      "false_red_clauses": {},
+      "unplanted_yellows": [
+        4
+      ],
+      "unplanted_yellow_clauses": {
+        "4": "4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,850, held in a trust account at Sound Community Bank. The deposit is refundable subject to the terms of the move-in condition checklist signed by both parties."
+      },
+      "clauses_judged": 15,
       "protections_expected": [
         "Fire safety information",
         "Mold information"
       ],
       "protections_reported": [
+        "Deposit location disclosure",
         "Fire safety information",
         "Mold information"
       ],
-      "protections_exact": true
+      "protections_exact": false
     }
   ]
 }

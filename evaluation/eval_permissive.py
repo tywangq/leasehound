@@ -25,8 +25,8 @@ The clauses are written against the statute text in `corpus/wa/statutes/`, not
 invented, and each row records which subsection it targets and why it is labelled
 that way.
 
-    python -m evaluation.eval_permissive                                   # shipped index
-    python -m evaluation.eval_permissive --collection wa_reference_230split  # the candidate
+    python -m evaluation.eval_permissive                                   # shipped (split) index
+    python -m evaluation.eval_permissive --collection wa_reference         # the shared index
     python -m evaluation.eval_permissive --both                            # both, one artifact
 
 ≈ $0.025 per collection: one embedding and one judge call per clause, no scan
@@ -45,8 +45,10 @@ from leasehound.scan import MAX_PARALLEL_SCANS, scan_clause, scan_config
 PAIRS_PATH = Path(__file__).parent / "permissive_pairs.jsonl"
 RESULTS_PATH = Path(__file__).parent / "permissive_results.json"
 
-SHIPPED = "wa_reference"
-CANDIDATE = "wa_reference_230split"
+# The split index has been scan mode's default since 2026-12-19; the shared index is
+# kept as the comparison it beat.
+SHIPPED = scan_config("wa").collection
+CANDIDATE = "wa_reference"
 
 # What each label expects of the verdict. Yellow is acceptable on a permissive
 # clause — "fact-dependent" is a defensible reading of a lawful-but-unusual term —

@@ -106,6 +106,19 @@ jobs:
       - name: Build vector store (cache miss)
         if: steps.gate.outputs.skip != 'true' && steps.vector-cache.outputs.cache-hit != 'true'
         run: python -m leasehound.ingest
+      - name: Build the scan-mode index if missing
+        # Scan mode reads wa_reference_230split (scan.SCAN_COLLECTIONS): a copy of
+        # wa_reference with RCW 59.18.230(2) indexed one prohibition per chunk. A
+        # cache saved before it shipped lacks it; building it is ~10 embeddings and
+        # ~10 small completions, and the cache key is left alone so an existing
+        # wa_reference is not rebuilt.
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          if python -c "import chromadb, sys; sys.exit(0 if 'wa_reference_230split' in [c.name for c in chromadb.PersistentClient('vector_db').list_collections()] else 1)"; then
+            echo "wa_reference_230split present"
+          else
+            python -m scripts.build_enumerated_collection
+          fi
       - name: Say which index these scores are against
         # The first run that had an API key scored section_hit@1 at 0.667 where the
         # committed artifact says 0.833 — on the retrieval-only eval, which makes no
