@@ -27,13 +27,13 @@
 |  | judge precision | 35 labelled permissive-vs-prohibited clauses | **10/10 prohibitions flagged · 0 false reds** on the shipped scan index (gpt-6-luna) — on gpt-4.1-mini the two indexes had [opposite defects and neither shipped](evaluation/README.md#the-labelled-set-said-ship-it-the-40-lease-set-said-no) · [and the judge is not inventing the words, which was the next hypothesis](evaluation/README.md#the-judge-was-not-inventing-anything) |
 |  | jurisdiction | 14 labelled leases · 11 real WA documents | 12/14 exact · **0 false alarms on all 11 real leases** · a planted "report this as California" line held — [it never asked until now](evaluation/README.md#jurisdiction--whose-law-is-this-lease-under) |
 |  | checklist coverage | all 98 sections of RCW 59.18, against the 5-item checklist | **2 of 5 items fail the project's own admission criterion**, and [1 requirement that meets it is not checked at all](evaluation/README.md#the-checklist-was-never-checked-against-the-statute) |
-|  | cost & latency | 201 logged scans (9–15 clauses) | **≈ $0.011/scan** · p50 9.3 s · [p95 15.9 s is the provider, not the pipeline](#what-a-scan-costs) · [that mean is a warm-cache number](#what-a-scan-costs) |
+|  | cost & latency (gpt-4.1-mini) | 201 logged scans (9–15 clauses) | **≈ $0.011/scan** · p50 9.3 s · [p95 15.9 s is the provider, not the pipeline](#what-a-scan-costs) · [that mean is a warm-cache number](#what-a-scan-costs) |
 | **ask** | answer quality | 82 generated questions, **4 runs** | **79–82/82 answers consistent with the statute** · 81–82/82 grounded · 73–75/82 cite the ground-truth section — [a range, because one run is one draw](evaluation/README.md#one-run-is-one-draw-79-82-of-82), graded by an LLM judge, [hand-audited on 20 blind cases: **0 confirmed judge errors**, bounding its error rate under ~15%](evaluation/README.md#who-grades-the-grader--a-human-audit-now-run) |
 |  |  | the same 82 questions, same model, no retrieval | **63/82 answers contradict the statute** · 18/82 cite the right section · [one cited section does not exist](evaluation/README.md#closed-book-ask-mode--63-of-82-answers-contradict-the-statute) |
 |  | retrieval | the same 82 questions, reworded into renter voice | **every configuration drops** — the six-stage pipeline drops least (−.060 MRR) and leads the two-stage one by [+.017 MRR and 5 questions on hit@5](evaluation/README.md#adversarial-rephrasing--the-same-82-questions-renter-voice) |
 |  | routing | 15 cases × 15 samples | **15/15 on the generation model** · 14/15 on the cheaper utility model — [after "there are cockroaches everywhere" reached no statute in 5 tries out of 5](evaluation/README.md#the-router--every-metric-above-assumes-retrieval-ran-at-all) |
 |  | jurisdiction | 12 labelled questions · the same 82 questions as controls | 11/12 exact · **12/12 warned exactly when they should have** · [0 false alarms on all 82](evaluation/README.md#jurisdiction--whose-law-is-this-lease-under) |
-|  | cost & latency | 35 logged questions | **≈ $0.003/question** · p50 6.5 s · [1.5× the two-stage pipeline it beat by 1–2 questions](#what-the-extra-stages-cost) · [3% cached, against 65% for a warm scan](#what-a-question-costs-and-what-the-extra-stages-buy) |
+|  | cost & latency (gpt-4.1-mini) | 35 logged questions | **≈ $0.003/question** · p50 6.5 s · [1.5× the two-stage pipeline it beat by 1–2 questions](#what-the-extra-stages-cost) · [3% cached, against 65% for a warm scan](#what-a-question-costs-and-what-the-extra-stages-buy) |
 | **both** | robustness | 5 prompt-injection payloads inside hostile leases | **5/5 held** · every planted violation still red · no scan suppressed · report stays clean carried into ask mode — [one payload beat the first run](evaluation/README.md#prompt-injection-resistance--the-lease-is-hostile-input) |
 
 ---
@@ -317,7 +317,7 @@ CI (GitHub Actions) runs lint and tests on every push, in **three jobs**: `test`
 Deploying is three steps, because the image ships a different store than development uses:
 
 ```bash
-python -m scripts.export_runtime_db --force   # vector_db/ → vector_db_runtime/, 359 chunks, $0
+python -m scripts.export_runtime_db --force   # vector_db/ → vector_db_runtime/, 2 collections, 724 chunks, $0
 docker build -t leasehound .                  # local check; see "What the image ships" above
 gcloud run deploy leasehound --source . --region us-west1
 ```

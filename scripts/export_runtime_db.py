@@ -2,7 +2,7 @@
 
 The demo image bakes the vector store in — that is what makes the container
 stateless and lets it scale to zero. But `vector_db/` is a *development* store:
-alongside `wa_reference` (the 359 chunks the app queries) it accumulated the
+alongside `wa_reference` (the 359 chunks ask mode queries) it accumulated the
 three ablation collections the evaluation needs — `_naive`, `_plain`, and
 `_230split` (rejected in July, now the scan-mode index). Copying
 the directory into the image shipped 1655 chunks to serve 359, plus whatever

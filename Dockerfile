@@ -7,7 +7,8 @@
 # The store is the one scripts/export_runtime_db.py writes, not vector_db/. The
 # development store also holds the three ablation collections the evaluation
 # needs and the app never queries, so copying it shipped 1655 chunks and ~49 MB
-# to serve 359 chunks in 9.8 MB — and every megabyte is paid again on each cold
+# to serve 359 chunks in 9.8 MB (724 chunks in 19 MB since scan mode got its own
+# index on 2026-12-19) — and every megabyte is paid again on each cold
 # start, which is the one number the demo's first visitor actually feels.
 #
 # Dependencies come from requirements-lock.txt, not from pyproject's ranges. The

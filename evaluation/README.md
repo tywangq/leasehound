@@ -406,6 +406,8 @@ Total across all three candidates: **$0.08 spent, $0.70 budgeted**, and the one 
 
 ### The labelled set said ship it, the 40-lease set said no
 
+> **Update, 2026-12-19:** this verdict was on gpt-4.1-mini. On gpt-6-luna the split passed this set and the 40-lease set, and it is now scan mode's index; see [the migration note](#model-migration--gpt-41-mini--gpt-6-luna-2026-12-19).
+
 The rejection above ended with a condition: shipping the split would need *"a labelled set of permissive-vs-mandatory clause pairs, not a prompt rule written against the one failure this repo has seen — that would be buying a passing number."* That set now exists, in `permissive_pairs.jsonl`: **35 clauses across all ten prohibitions of RCW 59.18.230(2)**, written against the statute text rather than invented, in three kinds. `prohibited` clauses must come back red — included so a "fix" that suppresses false reds by suppressing reds gets caught rather than congratulated. `permissive` clauses are lawful and offer options. **`permissive_hard` clauses are lawful and *name the prohibited thing*:** a CONFIDENTIALITY heading whose nondisclosure duty runs against the landlord, a CONFESSION OF JUDGMENT clause that forbids one, late-charge wording lifted from the statute's own sentence.
 
 **It cleared the split, and so did the re-run gold gate.** 18/18 red, 18/18 citations, **0 false reds, precision 1.000**, protections 6/6 — identical outcomes to the shipped index plus strict retrieval .492 → .984. The gold set's own false red did not reproduce, in two labelled-set runs or in the gate.
