@@ -92,13 +92,28 @@ jobs:
         # RBAC provider not scoping permissions (GHSA-xph7-9rjv-w5fr). An embedded
         # PersistentClient has no server, no tenants and no auth, so the reason
         # above covers them. Fixable advisories were fixed instead, in the lockfile.
+        #
+        # 2026-12-19: 127 advisories in 10 packages, published after the last green
+        # run. Nine had fixes and moved to the smallest fixing version: aiohttp,
+        # brotli, certifi, filelock, litellm (1.100.4, which now pulls in boto3),
+        # oauthlib, opentelemetry, pypdf, and pillow 13 (which needs gradio 6.34).
+        # Three orjson advisories have no fixed release at all; 3.13.0, the newest,
+        # is still affected. Unlike the ChromaDB ones these are not unreachable:
+        # the app never calls orjson, but gradio and chromadb do. They are ignored
+        # so the job keeps catching new advisories, and should come out of this
+        # list as soon as orjson ships a fix: PYSEC-2026-4403 (key-hash collision
+        # in loads), PYSEC-2026-4405 (loads on a released memoryview),
+        # PYSEC-2026-4406 (dumps overflow on nested arrays).
         run: |
           pip install pip-audit
           pip-audit --no-deps -r requirements-lock.txt \
             --ignore-vuln GHSA-f4j7-r4q5-qw2c \
             --ignore-vuln GHSA-2wm9-hf6c-p5cr \
             --ignore-vuln GHSA-36p7-vc44-83pf \
-            --ignore-vuln GHSA-xph7-9rjv-w5fr
+            --ignore-vuln GHSA-xph7-9rjv-w5fr \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406
       - name: Stand in for the runtime vector store
         run: mkdir -p vector_db_runtime && touch vector_db_runtime/.keep
       - name: Build
