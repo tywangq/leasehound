@@ -144,13 +144,13 @@ The web UI is a single chat with an artifact-style side panel: attach a lease (o
 
 No setup at all: the **[hosted demo](https://leasehound-671004460975.us-west1.run.app)** runs the same code on Cloud Run — the `Dockerfile` bakes the vector store into the image, so the container is stateless and scales to zero between visitors. Cold starts are the cost of that, a bad first impression for the one visitor who matters, so a Cloud Monitoring uptime check probes every five minutes: it keeps an instance warm, alerts me on failure, and stays inside the free tier at 288 requests/day — `min-instances=1` would have solved the same problem for about $15/month.
 
-<a id="what-the-image-ships"></a>**What the image actually ships**, since the cold start is what visitors feel. The container is **756 MB**, of which the vector store is **9.8 MB** — so the store was never the interesting number, and this README used to imply otherwise by listing "a 42 MB vector store" beside Chroma and Gradio as if they were peers. Three things were wrong underneath that, and they came off in three steps:
+<a id="what-the-image-ships"></a>**What the image actually ships**, since the cold start is what visitors feel. The container was **756 MB** when last measured in October, of which the vector store was **9.8 MB** (19 MB since December) — so the store was never the interesting number, and this README used to imply otherwise by listing "a 42 MB vector store" beside Chroma and Gradio as if they were peers. Three things were wrong underneath that, and they came off in three steps:
 
 | | before | now |
 |---|---|---|
-| vector store in the image | 49 MB · 4 collections · 1655 chunks | **9.8 MB · 1 collection · 359 chunks** |
+| vector store in the image | 49 MB · 4 collections · 1655 chunks | **19 MB · 2 collections · 724 chunks** (9.8 MB · 1 · 359 until scan mode got its own index on 2026-12-19) |
 | image | 998 MB | **756 MB** (−130 unused deps, −146 Gradio 6, +16 the August dependency refresh, **+17 a crypto backend, below**) |
-| known advisories in the shipped set | **44** across 4 packages | **0** actionable, 1 unreachable and named |
+| known advisories in the shipped set | **44** across 4 packages | **0** fixable left · 4 ChromaDB-server advisories unreachable and named · 3 orjson advisories with no fixed release, named until one ships |
 
 `COPY vector_db` shipped the whole *development* store — the three ablation collections the [evaluation](evaluation/README.md) needs and the app never queries, including `_230split`, then an experiment that was [measured and rejected](evaluation/README.md#scan-mode-retrieval--one-miss-and-three-fixes-that-did-not-ship) (it has been scan mode's index since 2026-12-19). `scripts/export_runtime_db.py` now writes a purpose-built store holding only the collections the app serves; it costs nothing, because every chunk's embedding already exists and is copied rather than recomputed.
 
