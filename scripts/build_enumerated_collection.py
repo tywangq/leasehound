@@ -31,7 +31,6 @@ from pathlib import Path
 
 import numpy
 from chromadb import PersistentClient
-from litellm import completion
 from pydantic import BaseModel, Field
 
 from leasehound.ingest import CORPUS_PATH, SECTION_RE, split_enumerated_catalog
@@ -40,6 +39,7 @@ from leasehound.retrieval import (
     EMBEDDING_MODEL,
     UTILITY_MODEL,
     chunk_order,
+    completion,
     llm_retry,
     openai,
 )

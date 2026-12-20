@@ -13,6 +13,7 @@ at a time:
 """
 
 import os
+import re
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 import litellm
 from chromadb import PersistentClient
 from dotenv import load_dotenv
-from litellm import completion
+from litellm import completion as _litellm_completion
 from openai import OpenAI
 from pydantic import BaseModel, Field
 from tenacity import (
@@ -36,8 +37,44 @@ from leasehound import bm25
 load_dotenv(override=True)
 
 # Any litellm model id works — e.g. "ollama/llama3.1" for fully local inference.
-UTILITY_MODEL = os.getenv("LEASEHOUND_UTILITY_MODEL", "openai/gpt-4.1-nano")  # rewrite/grade/rerank/chunking
-GENERATION_MODEL = os.getenv("LEASEHOUND_GENERATION_MODEL", "openai/gpt-4.1-mini")  # answers and verdicts
+# 2026-12-19: moved from gpt-4.1-nano / gpt-4.1-mini to gpt-6-luna, OpenAI's recommended
+# replacement for the GPT-4.x family. gpt-4.1-nano was already shut off (every utility call
+# failed) and gpt-4.1-mini retires on 2027-01-14. The published evaluation numbers were
+# measured on gpt-4.1-mini; evaluation/README.md says which ones were re-run on Luna.
+UTILITY_MODEL = os.getenv("LEASEHOUND_UTILITY_MODEL", "openai/gpt-6-luna")  # rewrite/grade/rerank/chunking
+GENERATION_MODEL = os.getenv("LEASEHOUND_GENERATION_MODEL", "openai/gpt-6-luna")  # answers and verdicts
+
+# GPT-5/6 models reason before answering unless told not to. OpenAI's migration guide for
+# GPT-4.x workloads says to start at reasoning effort "none", and it matters twice here:
+# it keeps calls as fast and cheap as the 4.x ones were, and it is what makes temperature=0
+# legal — at any other effort these models accept only the default temperature of 1, and the
+# verdict calls rely on temperature=0 for repeatable classifications. The pinned litellm
+# predates gpt-6-luna and rejects reasoning_effort as a named argument, so it travels in
+# extra_body. Set LEASEHOUND_REASONING_EFFORT to "low"/"medium" to trade cost for depth, or
+# to "" to send nothing (e.g. for a provider that has no such setting).
+REASONING_EFFORT = os.getenv("LEASEHOUND_REASONING_EFFORT", "none")
+
+
+def _is_reasoning_model(model: str) -> bool:
+    return bool(re.search(r"(^|/)(gpt-5|gpt-6|o\d)", model or ""))
+
+
+def completion(*args, **kwargs):
+    """litellm.completion, plus the reasoning-effort setting above for GPT-5/6 models.
+
+    Every LLM call in the project goes through this so the setting cannot be forgotten on
+    one call site; other models pass through untouched.
+    """
+    model = kwargs.get("model") or (args[0] if args else "")
+    if REASONING_EFFORT and _is_reasoning_model(model):
+        body = dict(kwargs.pop("extra_body", None) or {})
+        body.setdefault("reasoning_effort", REASONING_EFFORT)
+        kwargs["extra_body"] = body
+        if body["reasoning_effort"] != "none":
+            # With reasoning on, these models only accept the default temperature.
+            kwargs.pop("temperature", None)
+    return _litellm_completion(*args, **kwargs)
+
 EMBEDDING_MODEL = os.getenv("LEASEHOUND_EMBEDDING_MODEL", "text-embedding-3-large")
 DB_PATH = str(Path(__file__).parent.parent / "vector_db")
 

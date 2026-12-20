@@ -13,12 +13,11 @@ import argparse
 import json
 from pathlib import Path
 
-from litellm import completion
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
 from leasehound.ingest import fetch_documents
-from leasehound.retrieval import UTILITY_MODEL, llm_retry
+from leasehound.retrieval import UTILITY_MODEL, completion, llm_retry
 
 TESTS_PATH = Path(__file__).parent / "tests.jsonl"
 

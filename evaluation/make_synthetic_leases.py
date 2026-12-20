@@ -42,11 +42,10 @@ import random
 from datetime import date
 from pathlib import Path
 
-from litellm import completion
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
-from leasehound.retrieval import llm_retry
+from leasehound.retrieval import completion, llm_retry
 from leasehound.upload import split_clauses_with_mode
 
 OUT_DIR = Path(__file__).parent / "leases_synthetic"

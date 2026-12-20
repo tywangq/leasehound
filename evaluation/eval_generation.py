@@ -29,7 +29,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Literal
 
-from litellm import completion
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
@@ -39,6 +38,7 @@ from leasehound.ingest import fetch_documents
 from leasehound.retrieval import (
     GENERATION_MODEL,
     PipelineConfig,
+    completion,
     fetch_context,
     llm_retry,
 )

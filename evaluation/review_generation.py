@@ -135,9 +135,7 @@ def gloss(text: str, cache: dict) -> str:
     """
     if text in cache:
         return cache[text]
-    from litellm import completion
-
-    from leasehound.retrieval import UTILITY_MODEL
+    from leasehound.retrieval import UTILITY_MODEL, completion
 
     reply = completion(model=UTILITY_MODEL,
                        messages=[{"role": "user", "content": GLOSS_PROMPT + text}])

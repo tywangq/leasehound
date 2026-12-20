@@ -283,7 +283,7 @@ A lease is sensitive: names, address, rent. LeaseHound keeps handling minimal �
 
 ```bash
 pip install -e ".[dev]"
-pytest          # 257 test functions across 23 files — see below for what they cover
+pytest          # 262 test functions across 24 files — see below for what they cover
 ruff check leasehound evaluation scripts tests
 ```
 

@@ -16,7 +16,6 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Literal
 
-from litellm import completion
 from pydantic import BaseModel, Field
 
 from leasehound.jurisdiction import (
@@ -30,6 +29,7 @@ from leasehound.retrieval import (
     PipelineConfig,
     Refused,
     Result,
+    completion,
     fetch_context,
     llm_retry,
 )

@@ -17,11 +17,10 @@ Usage:
 import json
 from pathlib import Path
 
-from litellm import completion
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
-from leasehound.retrieval import GENERATION_MODEL, llm_retry
+from leasehound.retrieval import GENERATION_MODEL, completion, llm_retry
 
 TESTS_PATH = Path(__file__).parent / "tests.jsonl"
 OUT_PATH = Path(__file__).parent / "tests_adversarial.jsonl"

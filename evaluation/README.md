@@ -134,6 +134,20 @@ python -m evaluation.eval_scan
 
 Specific caveat: the fire-safety checklist item is a known borderline case — a smoke-detector maintenance clause sometimes reads as fire-safety information. Tracking that variance is what this eval is for.
 
+### Model migration — gpt-4.1-mini → gpt-6-luna (2026-12-19)
+
+OpenAI shut off gpt-4.1-nano and retires gpt-4.1-mini on 2027-01-14, so the default moved to gpt-6-luna with `reasoning_effort="none"` (the only setting that still accepts `temperature=0`). Every number in this file above this note was measured on gpt-4.1-mini. Same day, same index (`37b316eecb4c`), same judge prompt (`8226e1565a7a`), gold set:
+
+| | gpt-4.1-mini | gpt-6-luna, effort none | gpt-6-luna, effort low |
+| --- | --- | --- | --- |
+| strict recall | 18/18 | 16/18 | 16/18 |
+| lenient recall (red or yellow) | 18/18 | 18/18 | 18/18 |
+| false reds | 1 | **0** | 0 |
+| protections exact | 6/6 | 5/6 | 4/6 |
+| cost per sample-lease scan | — | $0.0047 | $0.0049 |
+
+**Both lost reds are the exculpation clause, and they are the 230 retrieval gap below, not a new failure.** RCW 59.18.230(2)(f) prohibits exactly these clauses, but its chunk ranks 9th and 18th for them with k = 6, so the judge only sees RCW 59.18.060. gpt-4.1-mini called them red anyway from .060; gpt-6-luna follows "the ONLY law you may rely on" literally and says yellow. The other regression is real: on the sample lease it reports the deposit and move-in checklist protections as missing although clause 4 mentions both. The 40-lease set has not been re-run on the new model.
+
 ## No-retrieval baseline — the same leases and model, closed-book
 
 The opening claim ("why not just paste it into ChatGPT?") deserves a measurement, not an assertion. **This used to be called the "zero-shot baseline", which named the wrong axis:** "zero-shot" is about whether the prompt carries worked examples, and neither arm here does — the pipeline's judge prompt has no examples either. What is removed is *retrieval*, so the term of art is closed-book. `eval_baseline.py` pastes each of the six labeled leases into the model whole — zero-shot: no retrieved statute text, no curated checklist, no clause splitting, just a careful prompt with the same red/yellow rubric — and scores the output against the same manifest:

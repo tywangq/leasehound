@@ -15,7 +15,6 @@ from multiprocessing import Pool
 from pathlib import Path
 
 from chromadb import PersistentClient
-from litellm import completion
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
@@ -24,6 +23,7 @@ from leasehound.retrieval import (
     EMBEDDING_MODEL,
     UTILITY_MODEL,
     Result,
+    completion,
     llm_retry,
     openai,
 )

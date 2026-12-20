@@ -46,12 +46,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Literal
 
-from litellm import completion
 from pydantic import BaseModel, Field
 
 from evaluation.provenance import stamp
 from leasehound.metrics import UsageMeter
-from leasehound.retrieval import GENERATION_MODEL, llm_retry
+from leasehound.retrieval import GENERATION_MODEL, completion, llm_retry
 from leasehound.scan import MAX_PARALLEL_SCANS, PROTECTION_CHECKLIST
 
 EVAL_DIR = Path(__file__).parent
