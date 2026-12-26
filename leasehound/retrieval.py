@@ -49,10 +49,12 @@ GENERATION_MODEL = os.getenv("LEASEHOUND_GENERATION_MODEL", "openai/gpt-6-luna")
 # it keeps calls as fast and cheap as the 4.x ones were, and it is what makes temperature=0
 # legal — at any other effort these models accept only the default temperature of 1, and the
 # verdict calls rely on temperature=0 for repeatable classifications. It is sent as a named
-# argument plus allowed_openai_params: the pinned litellm (1.95) predates gpt-6-luna and
-# rejects the named argument without that allowance, while newer litellm (1.114, which the
-# eval workflow installs) checks temperature against the named argument and ignores a
-# reasoning_effort hidden in extra_body. Set LEASEHOUND_REASONING_EFFORT to "low"/"medium" to trade cost for depth, or
+# argument because that is what litellm checks temperature against: a reasoning_effort hidden
+# in extra_body is ignored, and temperature=0 is then refused as if reasoning were on. The
+# allowed_openai_params entry is for litellm releases that predate gpt-6-luna and reject the
+# named argument without it (1.95, the locked version until 2026-12-19, did); the locked
+# release and the newer ones the eval workflow installs know the model and accept it either
+# way. Set LEASEHOUND_REASONING_EFFORT to "low"/"medium" to trade cost for depth, or
 # to "" to send nothing (e.g. for a provider that has no such setting).
 REASONING_EFFORT = os.getenv("LEASEHOUND_REASONING_EFFORT", "none")
 
