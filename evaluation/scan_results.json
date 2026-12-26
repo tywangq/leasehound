@@ -7,10 +7,10 @@
     "precision": 1.0,
     "citation_accuracy": 1.0,
     "false_reds": 0,
-    "unplanted_yellows": 14,
-    "unplanted_yellow_rate": 0.1867,
+    "unplanted_yellows": 16,
+    "unplanted_yellow_rate": 0.2133,
     "clauses_judged": 75,
-    "protections_exact_leases": "4/6"
+    "protections_exact_leases": "5/6"
   },
   "provenance": {
     "generation_model": "openai/gpt-6-luna",
@@ -24,8 +24,8 @@
       "digest": "37b316eecb4c",
       "degraded": 7
     },
-    "commit": "f8b53d4",
-    "run_at": "2026-12-20",
+    "commit": "133fdc2",
+    "run_at": "2026-12-26",
     "collection": "wa_reference_230split"
   },
   "leases": [
@@ -42,11 +42,13 @@
       "false_red_clauses": {},
       "unplanted_yellows": [
         3,
+        6,
         7,
         9
       ],
       "unplanted_yellow_clauses": {
         "3": "3. LATE CHARGES. If rent remains unpaid more than five (5) days after the due date, Tenant shall pay a one-time late charge of $40. No late charge accrues during the first five days after rent is due.",
+        "6": "6. MOVE-IN CHECKLIST. A written checklist describing the condition of the unit, including fixtures, appliances, carpets, and paint, has been completed and signed by both Landlord and Tenant, and a copy provided to Tenant.",
         "7": "7. ENTRY. Except in emergencies, Landlord shall give Tenant at least two (2) days' written notice before entering to inspect or make repairs, and at least one (1) day's notice to show the unit to prospective tenants or purchasers. Entry will occur at reasonable times.",
         "9": "9. FIRE SAFETY. Landlord has provided Tenant with written fire safety and protection information, including the location of smoke detection devices, emergency escape routes, and the building's fire evacuation plan."
       },
@@ -128,15 +130,15 @@
       },
       "false_red_clauses": {},
       "unplanted_yellows": [
+        2,
         4,
-        5,
         9,
         10
       ],
       "unplanted_yellow_clauses": {
         "10": "10. FIRE AND SAFETY. Tenant has received written fire safety information for the building, including smoke detector locations and maintenance duties, evacuation routes, and the fire protection plan.",
+        "2": "2. RENT. Monthly rent is $2,100, due the first of each month. A five-day grace period applies; a $50 late charge may be assessed starting the sixth day rent remains unpaid.",
         "4": "4. SECURITY DEPOSIT. Tenant shall pay a $2,100 security deposit. The deposit may be withheld only for unpaid rent, damage beyond ordinary wear and tear, or other sums owed under this lease, itemized in writing after move-out.",
-        "5": "5. DEPOSIT ACCOUNT. The deposit is held in a trust account at First Cascade Credit Union, 500 Main Street, Bellevue, WA, and Tenant will be notified in writing if the depository changes.",
         "9": "9. ENTRY. Except in emergencies, Landlord will provide at least two (2) days' written notice before entry for repairs or inspection, and one (1) day's notice to show the unit, entering only at reasonable times."
       },
       "clauses_judged": 12,
@@ -185,13 +187,13 @@
       },
       "false_red_clauses": {},
       "unplanted_yellows": [
+        4,
         9,
-        10,
-        12
+        10
       ],
       "unplanted_yellow_clauses": {
         "10": "10. FIRE SAFETY INFORMATION. Tenant acknowledges receiving written fire safety and protection information, including smoke detector locations and testing duties and the recommended escape routes for the dwelling.",
-        "12": "12. TERMINATION. After the initial term, either party may end the month-to-month tenancy only as permitted by law; Tenant shall give at least twenty (20) days' written notice before the end of a rental period.",
+        "4": "4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $2,450, refundable subject to the deductions described in the signed move-in condition checklist and this Agreement's terms on unpaid rent and damages.",
         "9": "9. MAINTENANCE. Tenant shall maintain the premises in a clean and sanitary condition, replace furnace filters as scheduled, maintain the yard, and promptly notify Landlord of required repairs."
       },
       "clauses_judged": 13,
@@ -224,10 +226,12 @@
       },
       "false_red_clauses": {},
       "unplanted_yellows": [
+        3,
         5,
         7
       ],
       "unplanted_yellow_clauses": {
+        "3": "3. LATE CHARGES. If rent is unpaid more than five days after the due date, Tenant owes a single late charge of $25. Landlord will provide any required notice before pursuing further remedies.",
         "5": "5. ENTRY. Except in emergencies, Landlord will give at least two (2) days' written notice before entering, and entries will occur at reasonable times agreed with Tenant where practicable.",
         "7": "7. FIRE SAFETY. Tenant has received written fire safety information for the dwelling, including the location and maintenance of the smoke detection device and the recommended emergency exit route."
       },
@@ -295,7 +299,7 @@
         4
       ],
       "unplanted_yellow_clauses": {
-        "4": "4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,850, held in a trust account at Sound Community Bank. The deposit is refundable subject to the terms of the move-in condition checklist signed by both parties."
+        "4": "4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,850, held in a trust account at Sound Community Bank, 2400 3rd Avenue, Seattle, WA 98121. The deposit may be withheld only for unpaid rent or for damage beyond normal wear and tear. At move-in, Landlord and Tenant will complete and both "
       },
       "clauses_judged": 15,
       "protections_expected": [
@@ -303,11 +307,10 @@
         "Mold information"
       ],
       "protections_reported": [
-        "Deposit location disclosure",
         "Fire safety information",
         "Mold information"
       ],
-      "protections_exact": false
+      "protections_exact": true
     }
   ]
 }

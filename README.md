@@ -20,7 +20,7 @@
 
 | mode | criterion | what was tested | measured result |
 | --- | --- | --- | --- |
-| **scan** | verdict quality | 6 hand-labeled leases · 18 planted violations | 18/18 flagged red · **0 false reds** · 18/18 citations correct · protections exact on 4/6 (gpt-6-luna; [6/6 on gpt-4.1-mini](evaluation/README.md#model-migration--gpt-41-mini--gpt-6-luna-2026-12-19)) — [the acceptance bar](evaluation/README.md#scan-layer-evaluation--red-flag-precision--recall-6-labeled-leases) |
+| **scan** | verdict quality | 6 hand-labeled leases · 18 planted violations | 18/18 flagged red · **0 false reds** · 18/18 citations correct · protections exact on 5/6 (gpt-6-luna; [6/6 on gpt-4.1-mini](evaluation/README.md#model-migration--gpt-41-mini--gpt-6-luna-2026-12-19), [why the sample lease changed](evaluation/README.md#the-sample-leases-deposit-clause-2026-12-26)) — [the acceptance bar](evaluation/README.md#scan-layer-evaluation--red-flag-precision--recall-6-labeled-leases) |
 |  |  | the same 6 leases, no retrieval (gpt-4.1-mini) | 14/18 flagged red · 1 false red · **3/14 citations correct** · protections exact on 0/6 — [what retrieval is for](evaluation/README.md#no-retrieval-baseline--the-same-leases-and-model-closed-book) |
 |  |  | 40 generated leases · 61 planted violations | **61/61 flagged red** · 9 reds outside the label set, [8 of them real by hand audit, so precision ≥ .871](evaluation/README.md#model-migration--gpt-41-mini--gpt-6-luna-2026-12-19) · 61/61 citations correct · protections exact on 38/40 |
 |  | retrieval | 79 labelled clauses | lenient 79/79 · strict **78/79** on the scan index — [it was 39/79, and all 40 shortfalls traced to one statute](evaluation/README.md#the-labelled-set-said-ship-it-the-40-lease-set-said-no) |

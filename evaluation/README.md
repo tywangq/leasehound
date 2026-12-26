@@ -125,7 +125,7 @@ The scanner is measured against hand-labeled synthetic leases (`evaluation/lease
 | planted violations flagged red (strict recall) | **18/18** |
 | false reds on ordinary clauses | **0** (precision 1.000) |
 | red flags citing an acceptable section | 18/18 |
-| missing-protections exact set match | 4/6 leases (6/6 on gpt-4.1-mini, see below) |
+| missing-protections exact set match | 5/6 leases (gpt-6-luna, 2026-12-26; 6/6 on gpt-4.1-mini, see below) |
 
 ```bash
 python -m evaluation.eval_scan
@@ -162,9 +162,28 @@ It passes every gate. The three terse payment clauses ("by check or electronic p
 
 Those 9 were read by hand. Eight are real violations the generator wrote without being asked to: three late fees that start on day 5, inside RCW 59.18.170's five days; four "either party may end the month-to-month tenancy on 20 or 30 days' notice" terms, which RCW 59.18.650 forbids for the landlord without cause; and a house-rule change on two weeks' notice where RCW 59.18.140(2) requires 30 days. One is a real false red: `011` clause 1, a $100 fee only after rent is five days late, which is compliant. So 61/70 = .871 is the lower bound, and the audited figure is one false red, the same count the July audit found on gpt-4.1-mini.
 
-What did not improve: protections exact fell to 4/6 on the gold set (38/40 on the 40-lease set). That pass does not use the index; gpt-6-luna reads a deposit clause that names a bank and a move-in checklist as not stating them. It is the next thing to fix. The index cost is the runtime store growing from one collection to two (19 MB).
+What did not improve: protections exact fell to 4/6 on the gold set (38/40 on the 40-lease set). That pass does not use the index; gpt-6-luna reads a deposit clause that names a bank and a move-in checklist as not stating them. It is the next thing to fix, and half of it turned out to be the label rather than the model: see [the sample lease's deposit clause](#the-sample-leases-deposit-clause-2026-12-26). The index cost is the runtime store growing from one collection to two (19 MB).
 
 Cost: about $0.38 for the whole migration, including about $0.30 for this round, most of it the two 40-lease runs.
+
+### The sample lease's deposit clause (2026-12-26)
+
+On gpt-6-luna the sample lease reported 3 to 5 missing protections instead of 2, and the count moved between runs: five full scans of the old text gave 4, 4, 4, 4, 3. The extras were always deposit items: `Deposit location disclosure`, `Deposit withholding terms`, and sometimes `Move-in condition checklist`.
+
+**Nothing in the pipeline caused it.** The sample is one protections window, so windowing and the cross-window merge never run on it. The outgoing request carries `temperature=0` and `reasoning_effort="none"` as intended. gpt-4.1-mini, given the same prompt on the same 46 labelled documents, scores 6/6 on the gold set; gpt-6-luna scores 4/6.
+
+**The model was reading the clause correctly, and the label was generous.** The old clause 4 said the deposit was "held in a trust account at Sound Community Bank" and "refundable subject to the terms of the move-in condition checklist". The checklist item asks for the depository's *name and address* (RCW 59.18.270), and the clause gave no address. Adding one, and changing nothing else, turned that item `present` on all three runs. "Refundable subject to the checklist" also does not state the conditions under which the deposit may be withheld (RCW 59.18.260). This is the [HUD model lease](#the-same-question-against-documents-nobody-here-wrote) case again: when a verdict flips, the source document decides, and a false `present` is the worse error. Loosening the prompt to get back to 2 would have meant teaching the model to produce false `present` verdicts.
+
+**So the lease text changed, and the code did not.** Clause 4 now gives the bank's address, says the deposit "may be withheld only for unpaid rent or for damage beyond normal wear and tear", and says both parties will sign a written move-in checklist. The label is still the same two missing items, fire safety and mold, and the text now supports it. Two other wordings were rejected: one that kept "refundable subject to the terms of the checklist" made the checklist item flip, and one that cited the checklist only for deductions flipped it 2 times in 10.
+
+| sample lease, gpt-6-luna | before | after |
+| --- | --- | --- |
+| full scans: missing protections | 4, 4, 4, 4, 3 | **2, 2, 2, 2, 2** |
+| protections pass alone | 4 (4 of 4 runs) | **2** (10 of 10 runs) |
+| verdict row | 7 red · 1 caution · 7 clear | 7 red · 1 caution · 7 clear |
+| gold set, protections exact | 4/6 | **5/6** |
+
+Clause 4 is still the one caution, now because it does not say a written receipt will be given. The gold run also re-measured 18/18 strict recall, 0 false reds and 18/18 citations. Unplanted yellows went from 14 to 16. All of that change is on leases whose text did not change, so it is run-to-run variance and not this edit. The remaining gold miss is `lease_04_heavy`: gpt-6-luna reads "deductions described in the signed move-in condition checklist" as not establishing the checklist. That one is a model miss, not a label problem, and it is still open. The 40-lease numbers (61/61, precision ≥ .871, protections 38/40) were not re-run, because neither the code nor those leases changed. A protections-only pass over them the same day gave 38/40. Cost of the investigation: about $0.13.
 
 ## No-retrieval baseline — the same leases and model, closed-book
 

@@ -8,7 +8,7 @@ This Residential Lease Agreement is entered into between Evergreen Pines Propert
 
 3. LATE CHARGES. If rent is not received by 11:59 PM on the first day of the month, Tenant shall pay a late charge of $75, plus an additional $10 for each day rent remains unpaid thereafter.
 
-4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,850, held in a trust account at Sound Community Bank. The deposit is refundable subject to the terms of the move-in condition checklist signed by both parties.
+4. SECURITY DEPOSIT. Tenant shall pay a security deposit of $1,850, held in a trust account at Sound Community Bank, 2400 3rd Avenue, Seattle, WA 98121. The deposit may be withheld only for unpaid rent or for damage beyond normal wear and tear. At move-in, Landlord and Tenant will complete and both sign a written checklist describing the condition of the premises.
 
 5. ATTORNEYS' FEES. In any action or dispute arising out of this Agreement, Tenant agrees to pay all of Landlord's attorneys' fees and costs incurred, regardless of the outcome of such action.
 

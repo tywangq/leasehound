@@ -14,7 +14,7 @@
 
 Clauses 1, 2, 4, 6, 8, 10, 12 are ordinary terms and should come back green (or at most yellow).
 
-The scan also runs a **missing-protections check** against a hand-curated, statute-cited checklist. On the sample it reports two genuine absences — fire safety information and mold information (both RCW 59.18.060) — while the deposit-related items (RCW 59.18.260/.270) correctly come back as addressed.
+The scan also runs a **missing-protections check** against a hand-curated, statute-cited checklist. On the sample it reports two genuine absences — fire safety information and mold information (both RCW 59.18.060) — while the deposit-related items (RCW 59.18.260/.270) correctly come back as addressed. Clause 4 names the depository's address, the conditions for withholding, and the signed move-in checklist explicitly. Until 2026-12-26 it named only the bank and said the deposit was "refundable subject to the terms of the move-in condition checklist", and gpt-6-luna correctly read that as not stating either; see [evaluation/README.md](../evaluation/README.md#the-sample-leases-deposit-clause-2026-12-26).
 
 Run:
 
