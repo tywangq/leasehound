@@ -150,7 +150,7 @@ No setup at all: the **[hosted demo](https://leasehound-671004460975.us-west1.ru
 |---|---|---|
 | vector store in the image | 49 MB · 4 collections · 1655 chunks | **19 MB · 2 collections · 724 chunks** (9.8 MB · 1 · 359 until scan mode got its own index on 2026-12-19) |
 | image | 998 MB | **756 MB** (−130 unused deps, −146 Gradio 6, +16 the August dependency refresh, **+17 a crypto backend, below**) |
-| known advisories in the shipped set | **44** across 4 packages | **0** fixable left · 4 ChromaDB-server advisories unreachable and named · 3 orjson advisories with no fixed release, named until one ships |
+| known advisories in the shipped set | **44** across 4 packages | **0** fixable left · 4 ChromaDB-server advisories unreachable and named · 3 orjson advisories and 1 Pillow advisory (ImageMath, which nothing in the image calls) with no fixed release, named until one ships |
 
 `COPY vector_db` shipped the whole *development* store — the three ablation collections the [evaluation](evaluation/README.md) needs and the app never queries, including `_230split`, then an experiment that was [measured and rejected](evaluation/README.md#scan-mode-retrieval--one-miss-and-three-fixes-that-did-not-ship) (it has been scan mode's index since 2026-12-19). `scripts/export_runtime_db.py` now writes a purpose-built store holding only the collections the app serves; it costs nothing, because every chunk's embedding already exists and is copied rather than recomputed.
 

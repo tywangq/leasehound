@@ -104,6 +104,17 @@ jobs:
         # list as soon as orjson ships a fix: PYSEC-2026-4403 (key-hash collision
         # in loads), PYSEC-2026-4405 (loads on a released memoryview),
         # PYSEC-2026-4406 (dumps overflow on nested arrays).
+        #
+        # 2026-12-26: three advisories, published after the last green run. Two had
+        # fixes and moved to the smallest fixing version: pypdf 7.2.0 (CMap memory
+        # exhaustion; it parses user uploads, and 7.x needed pyproject's cap raised
+        # to <8) and litellm 1.101.3, not 1.101.0, because 1.101.0 through 1.101.2
+        # carry GHSA-7hp6-4w63-5g45 (proxy admin escalation). Pillow 13.0.0, the
+        # newest release, has no fix for GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): an
+        # ImageMath integer divide or modulo of INT32_MIN by -1 crashes the process.
+        # Nothing in the image calls ImageMath: the app never imports PIL, and no
+        # installed package outside Pillow itself references the module. Ignored so
+        # the job keeps catching new advisories; remove it when Pillow ships a fix.
         run: |
           pip install pip-audit
           pip-audit --no-deps -r requirements-lock.txt \
@@ -113,7 +124,8 @@ jobs:
             --ignore-vuln GHSA-xph7-9rjv-w5fr \
             --ignore-vuln PYSEC-2026-4403 \
             --ignore-vuln PYSEC-2026-4405 \
-            --ignore-vuln PYSEC-2026-4406
+            --ignore-vuln PYSEC-2026-4406 \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9
       - name: Stand in for the runtime vector store
         run: mkdir -p vector_db_runtime && touch vector_db_runtime/.keep
       - name: Build
